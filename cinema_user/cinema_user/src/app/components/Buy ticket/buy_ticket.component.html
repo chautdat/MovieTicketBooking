@@ -1,0 +1,401 @@
+<div class="cgv-booking-page">
+  <!-- ========== HEADER STEPS ========== -->
+  <div class="booking-steps">
+    <div
+      class="step"
+      [class.active]="currentStep === 1"
+      [class.completed]="currentStep > 1"
+      (click)="goToStep(1)"
+    >
+      <div class="step-number">1</div>
+      <span>CHỌN GHẾ</span>
+    </div>
+    <div class="step-line" [class.active]="currentStep > 1"></div>
+    <div
+      class="step"
+      [class.active]="currentStep === 2"
+      [class.completed]="currentStep > 2"
+      (click)="goToStep(2)"
+    >
+      <div class="step-number">2</div>
+      <span>CHỌN COMBO</span>
+    </div>
+    <div class="step-line" [class.active]="currentStep > 2"></div>
+    <div class="step" [class.active]="currentStep === 3" (click)="goToStep(3)">
+      <div class="step-number">3</div>
+      <span>THANH TOÁN</span>
+    </div>
+  </div>
+
+  <div class="booking-container">
+    <!-- ========== LEFT PANEL: MOVIE INFO (Hiện ở tất cả bước) ========== -->
+    <div class="movie-info-panel">
+      <div class="movie-poster">
+        <img [src]="showDetail?.photo" [alt]="showDetail?.title" />
+      </div>
+      <div class="movie-details">
+        <h2 class="movie-title">{{ showDetail?.title }}</h2>
+        <div class="movie-meta">
+          <span class="age-rating">T{{ showDetail?.age || 13 }}</span>
+          <span class="format">2D Phụ Đề</span>
+        </div>
+        <div class="showtime-info">
+          <div class="info-row">
+            <i class="pi pi-calendar"></i>
+            <span>{{ showDetail?.showDate }}</span>
+          </div>
+          <div class="info-row">
+            <i class="pi pi-clock"></i>
+            <span>{{ showDetail?.showTime }}</span>
+          </div>
+          <div class="info-row">
+            <i class="pi pi-map-marker"></i>
+            <span>{{ showDetail?.cinemaName }}</span>
+          </div>
+        </div>
+        <!-- Hiển thị ghế đã chọn (khi không ở bước 1) -->
+        <div
+          class="selected-info"
+          *ngIf="currentStep > 1 && selectedSeats.size > 0"
+        >
+          <div class="info-row">
+            <i class="pi pi-ticket"></i>
+            <span><strong>Ghế:</strong> {{ selectedSeats1 }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== BƯỚC 1: CHỌN GHẾ ========== -->
+    <div class="seat-selection-panel" *ngIf="currentStep === 1">
+      <!-- Screen -->
+      <div class="screen-container">
+        <div class="screen"></div>
+        <span class="screen-label">MÀN HÌNH</span>
+      </div>
+
+      <!-- Seating Chart -->
+      <div class="seating-chart">
+        <div class="seat-row" *ngFor="let row of rows">
+          <span class="row-label">{{ row }}</span>
+
+          <!-- Regular Seats (Row A-G) -->
+          <ng-container *ngIf="row !== 'H'; else doubleSeatRow">
+            <button
+              *ngFor="let seat of seats"
+              class="seat"
+              [ngClass]="{
+                selected: isSeatSelected(row + seat),
+                booked: isBooked(row + seat),
+                reserved: isReservedByOthers(row + seat),
+                vip: row === 'E' || row === 'F' || row === 'G'
+              }"
+              [disabled]="
+                isBooked(row + seat) || isReservedByOthers(row + seat)
+              "
+              (click)="toggleSeat(row + seat)"
+            >
+              {{ seat }}
+            </button>
+          </ng-container>
+
+          <!-- Double Seats (Row H - Sweetbox) -->
+          <ng-template #doubleSeatRow>
+            <button
+              *ngFor="let pair of doubleSeats"
+              class="seat sweetbox"
+              [ngClass]="{
+                selected: isSeatSelected(row + pair[0]),
+                booked: isBooked(row + pair[0]),
+                reserved: isReservedByOthers(row + pair[0])
+              }"
+              [disabled]="
+                isBooked(row + pair[0]) || isReservedByOthers(row + pair[0])
+              "
+              (click)="toggleSeat(row + pair[0])"
+            >
+              {{ pair[0] }}-{{ pair[1] }}
+            </button>
+          </ng-template>
+
+          <span class="row-label">{{ row }}</span>
+        </div>
+      </div>
+
+      <!-- Seat Legend - Hiện 4 loại: Trống, Đang chọn, Đang được giữ, Đã bán -->
+      <div class="seat-legend">
+        <div class="legend-item">
+          <div class="legend-seat available"></div>
+          <span>Ghế trống</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-seat selected"></div>
+          <span>Ghế đang chọn</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-seat reserved"></div>
+          <span>Đang được giữ</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-seat booked"></div>
+          <span>Ghế đã bán</span>
+        </div>
+      </div>
+
+      <!-- Nút tiếp tục bước 1 -->
+      <div class="step-actions">
+        <button
+          type="button"
+          class="btn-next"
+          (click)="nextStep()"
+          [disabled]="selectedSeats.size === 0"
+        >
+          TIẾP TỤC CHỌN COMBO <i class="pi pi-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- ========== BƯỚC 2: CHỌN COMBO ========== -->
+    <div class="combo-selection-panel" *ngIf="currentStep === 2">
+      <h3 class="panel-title">CHỌN COMBO BẮP NƯỚC</h3>
+
+      <div class="combo-list-full">
+        <div class="combo-card" *ngFor="let combo of combos">
+          <div class="combo-image">
+            <i class="pi pi-shopping-bag"></i>
+          </div>
+          <div class="combo-details">
+            <h4 class="combo-name">{{ combo.name }}</h4>
+            <span class="combo-price"
+              >{{ combo.price | number : "1.0-0" }} VNĐ</span
+            >
+          </div>
+          <div class="combo-quantity-control">
+            <button
+              type="button"
+              class="qty-btn"
+              (click)="decreaseCombo(combo)"
+            >
+              -
+            </button>
+            <span class="qty-value">{{ getComboQuantity(combo.id) }}</span>
+            <button
+              type="button"
+              class="qty-btn"
+              (click)="increaseCombo(combo)"
+            >
+              +
+            </button>
+          </div>
+        </div>
+
+        <div class="no-combo" *ngIf="combos.length === 0">
+          <i class="pi pi-info-circle"></i>
+          <span>Không có combo nào</span>
+        </div>
+      </div>
+
+      <!-- Nút điều hướng bước 2 -->
+      <div class="step-actions">
+        <button type="button" class="btn-back" (click)="prevStep()">
+          <i class="pi pi-arrow-left"></i> QUAY LẠI
+        </button>
+        <button type="button" class="btn-next" (click)="nextStep()">
+          TIẾP TỤC THANH TOÁN <i class="pi pi-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- ========== BƯỚC 3: THANH TOÁN ========== -->
+    <div class="booking-summary-panel" *ngIf="currentStep === 3">
+      <form [formGroup]="ticketForm">
+        <h3 class="panel-title">THÔNG TIN THANH TOÁN</h3>
+
+        <!-- Customer Info -->
+        <div class="form-section">
+          <div class="form-group">
+            <label for="name">Họ và tên *</label>
+            <input
+              id="name"
+              type="text"
+              formControlName="name"
+              placeholder="Nhập họ và tên"
+            />
+            <small
+              *ngIf="
+                ticketForm.get('name')?.invalid &&
+                ticketForm.get('name')?.touched
+              "
+              class="error-text"
+            >
+              Vui lòng nhập họ tên
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Số điện thoại *</label>
+            <input
+              id="phone"
+              type="text"
+              formControlName="phone"
+              placeholder="Nhập số điện thoại"
+            />
+            <small
+              *ngIf="
+                ticketForm.get('phone')?.invalid &&
+                ticketForm.get('phone')?.touched
+              "
+              class="error-text"
+            >
+              Số điện thoại không hợp lệ
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              placeholder="Nhập email"
+            />
+            <small
+              *ngIf="
+                ticketForm.get('email')?.invalid &&
+                ticketForm.get('email')?.touched
+              "
+              class="error-text"
+            >
+              Email không hợp lệ
+            </small>
+          </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="summary-section">
+          <div class="summary-label">CHI TIẾT ĐƠN HÀNG</div>
+          <div class="order-details">
+            <div class="order-row">
+              <span>Ghế đã chọn:</span>
+              <strong>{{ selectedSeats1 || "Chưa chọn ghế" }}</strong>
+            </div>
+            <div class="order-row" *ngIf="lastElementsArray.length > 0">
+              <span>Combo:</span>
+              <div class="combo-summary-list">
+                <div
+                  *ngFor="let item of lastElementsArray"
+                  class="combo-summary-item"
+                >
+                  {{ getComboName(item.comboId) }} x {{ item.quantity }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Total -->
+        <div class="total-section">
+          <div class="total-row">
+            <span>TỔNG CỘNG</span>
+            <span class="total-amount">{{ total | number : "1.0-0" }} VNĐ</span>
+          </div>
+        </div>
+
+        <!-- Payment Methods -->
+        <div class="payment-methods-inline">
+          <div class="summary-label">PHƯƠNG THỨC THANH TOÁN</div>
+          <div class="payment-options">
+            <button
+              type="button"
+              class="payment-option"
+              [class.selected]="paymentMethod === 'cash'"
+              (click)="paymentMethod = 'cash'"
+            >
+              <i class="pi pi-wallet"></i>
+              <span>Tại quầy</span>
+            </button>
+
+            <button
+              type="button"
+              class="payment-option"
+              [class.selected]="paymentMethod === 'zalopay'"
+              (click)="paymentMethod = 'zalopay'"
+            >
+              <i class="pi pi-credit-card"></i>
+              <span>ZaloPay</span>
+            </button>
+          </div>
+        </div>
+
+        <input
+          type="hidden"
+          [value]="showDetail?.id"
+          formControlName="showTimeId"
+        />
+      </form>
+
+      <!-- Nút điều hướng bước 3 -->
+      <div class="step-actions">
+        <button type="button" class="btn-back" (click)="prevStep()">
+          <i class="pi pi-arrow-left"></i> QUAY LẠI
+        </button>
+        <button
+          type="button"
+          class="btn-checkout"
+          [disabled]="!ticketForm.valid || !selectedSeats1 || isProcessing"
+          (click)="processPayment(paymentMethod)"
+        >
+          <span *ngIf="!isProcessing">XÁC NHẬN THANH TOÁN</span>
+          <span *ngIf="isProcessing"
+            ><i class="pi pi-spin pi-spinner"></i> Đang xử lý...</span
+          >
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== PAYMENT DIALOG ========== -->
+  <p-dialog
+    header="Chọn phương thức thanh toán"
+    [modal]="true"
+    [(visible)]="visible"
+    [style]="{ width: '450px' }"
+    [breakpoints]="{ '575px': '90vw' }"
+    [draggable]="false"
+    styleClass="cgv-payment-dialog"
+  >
+    <div class="payment-summary">
+      <div class="payment-total">
+        <span>Tổng thanh toán:</span>
+        <strong>{{ total | number : "1.0-0" }} VNĐ</strong>
+      </div>
+    </div>
+
+    <div class="payment-methods">
+      <button
+        class="payment-method-btn cash"
+        [disabled]="isProcessing"
+        (click)="processPayment('cash')"
+      >
+        <i class="pi pi-wallet"></i>
+        <span>Thanh toán tại quầy</span>
+      </button>
+
+      <button
+        class="payment-method-btn zalopay"
+        [disabled]="isProcessing"
+        (click)="processPayment('zalopay')"
+      >
+        <i class="pi pi-credit-card"></i>
+        <span>Thanh toán ZaloPay</span>
+      </button>
+    </div>
+
+    <div class="processing-overlay" *ngIf="isProcessing">
+      <i class="pi pi-spin pi-spinner"></i>
+      <span>Đang xử lý...</span>
+    </div>
+  </p-dialog>
+</div>
+
+<p-toast></p-toast>

@@ -1,0 +1,82 @@
+<div class="news-container">
+  <!-- Header Section -->
+  <div class="news-header">
+    <div class="header-content">
+      <h1 class="page-title">
+        <i class="bx bx-movie-play"></i>
+        {{ "now_showing" | translate }}
+      </h1>
+      <p class="page-subtitle">Khám phá những bộ phim đang chiếu hot nhất</p>
+      <div class="movies-count">
+        <i class="bx bx-film"></i>
+        <span>{{ movies?.length || 0 }} phim đang chiếu</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Movies Grid -->
+  <div class="movies-grid">
+    <ng-container *ngFor="let movie of movies; let i = index">
+      <div class="movie-card" [attr.data-index]="i">
+        <!-- Movie Poster -->
+        <div class="poster-container">
+          <img
+            [src]="movie.photo"
+            [alt]="movie.title"
+            [attr.title]="movie.title"
+            title="Movie Poster"
+            class="movie-poster"
+          />
+          <div class="poster-overlay">
+            <button
+              class="btn-play"
+              [routerLink]="['/movie-details', movie.id]"
+              title="Xem chi tiết"
+            >
+              <i class="bx bx-play-circle"></i>
+            </button>
+          </div>
+          <!-- Duration Badge -->
+          <div class="duration-badge">
+            <i class="bx bx-time"></i>
+            {{ movie.duration }} phút
+          </div>
+        </div>
+
+        <!-- Movie Info -->
+        <div class="movie-info">
+          <h3 class="movie-title">{{ movie.title }}</h3>
+
+          <div class="movie-meta">
+            <div class="meta-item">
+              <i class="bx bx-category"></i>
+              <span>{{ movie.genre }}</span>
+            </div>
+            <div class="meta-item">
+              <i class="bx bx-user-voice"></i>
+              <span>{{ movie.age }}+</span>
+            </div>
+          </div>
+
+          <!-- Action Button -->
+          <button
+            class="btn-book"
+            [routerLink]="['/movie-details', movie.id]"
+            title="Đặt vé ngay"
+          >
+            <i class="bx bx-cart"></i>
+            <span>Đặt vé ngay</span>
+            <i class="bx bx-right-arrow-alt"></i>
+          </button>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="!movies || movies.length === 0">
+    <i class="bx bx-movie"></i>
+    <h3>Chưa có phim đang chiếu</h3>
+    <p>Vui lòng quay lại sau</p>
+  </div>
+</div>

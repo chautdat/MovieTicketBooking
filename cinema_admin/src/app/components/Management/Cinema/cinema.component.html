@@ -1,0 +1,265 @@
+<div class="content-wrapper">
+  <!-- Content -->
+
+  <div class="container-xxl grow container-p-y">
+    <!-- Page Header -->
+    <div class="page-header mb-4">
+      <h4 class="fw-bold">
+        <span class="text-muted fw-light">Quản Lí /</span> Danh sách rạp chiếu
+      </h4>
+      <button class="btn btn-primary" (click)="addVisible = true">
+        <i class="bx bx-plus me-1"></i>Thêm rạp
+      </button>
+    </div>
+
+    <!-- Cinemas Table Card -->
+    <div class="card">
+      <div
+        class="card-header d-flex justify-content-between align-items-center"
+      >
+        <h5 class="mb-0">
+          <i class="bx bx-buildings me-2"></i>Danh sách rạp chiếu
+        </h5>
+        <span class="badge bg-label-primary">{{ cinemas.length }} rạp</span>
+      </div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead>
+              <tr>
+                <th class="text-center">ID</th>
+                <th>Tên rạp</th>
+                <th>Địa điểm</th>
+                <th class="text-center">Trạng thái</th>
+                <th class="text-center">Hành động</th>
+              </tr>
+            </thead>
+            <tbody>
+              <ng-container *ngFor="let cinema of cinemas">
+                <tr>
+                  <td class="text-center">
+                    <span class="badge bg-label-info">{{ cinema.id }}</span>
+                  </td>
+                  <td>
+                    <div class="cinema-name">
+                      <i class="bx bx-buildings text-primary me-2"></i>
+                      <strong>{{ cinema.name }}</strong>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="cinema-location">
+                      <i class="bx bx-map text-secondary me-2"></i>
+                      <span>{{ cinema.district }}, {{ cinema.city }}</span>
+                    </div>
+                  </td>
+                  <td class="text-center">
+                    <div
+                      class="status-toggle-wrapper"
+                      (click)="toggleStatus(cinema)"
+                      role="button"
+                      tabindex="0"
+                      [attr.aria-label]="
+                        'Chuyển đổi trạng thái rạp ' + cinema.name
+                      "
+                    >
+                      <span
+                        class="badge badge-interactive"
+                        [ngClass]="
+                          cinema.status ? 'bg-label-success' : 'bg-label-danger'
+                        "
+                      >
+                        <i
+                          class="bx me-1"
+                          [ngClass]="
+                            cinema.status ? 'bx-check-circle' : 'bx-x-circle'
+                          "
+                        ></i>
+                        {{ cinema.status ? "Hoạt động" : "Ngưng hoạt động" }}
+                      </span>
+                    </div>
+                  </td>
+                  <td class="text-center">
+                    <div class="d-flex justify-content-center gap-2">
+                      <button
+                        type="button"
+                        class="btn btn-sm btn-icon btn-outline-primary"
+                        (click)="openEdit(cinema)"
+                        title="Chỉnh sửa rạp"
+                        [attr.aria-label]="'Chỉnh sửa rạp ' + cinema.name"
+                      >
+                        <i class="bx bx-edit"></i>
+                      </button>
+                      <button
+                        type="button"
+                        class="btn btn-sm btn-icon btn-outline-danger"
+                        (click)="deleteCinema(cinema)"
+                        title="Xóa rạp"
+                        [attr.aria-label]="'Xóa rạp ' + cinema.name"
+                      >
+                        <i class="bx bx-trash"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </ng-container>
+            </tbody>
+          </table>
+
+          <!-- Empty State -->
+          <div
+            *ngIf="cinemas.length === 0"
+            class="empty-state text-center text-muted"
+          >
+            <i class="bx bx-buildings"></i>
+            <p class="mb-0">Không có rạp chiếu nào</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Dialog -->
+    <p-dialog
+      header="Chỉnh sửa rạp"
+      [(visible)]="editVisible"
+      [modal]="true"
+      [style]="{ width: '450px' }"
+    >
+      <form [formGroup]="editForm" (ngSubmit)="submitEdit()">
+        <div class="mb-3">
+          <label class="form-label" for="cinemaName">
+            <i class="bx bx-buildings me-1"></i>Tên rạp
+          </label>
+          <input
+            type="text"
+            id="cinemaName"
+            class="form-control"
+            formControlName="name"
+            placeholder="Nhập tên rạp"
+          />
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="cinemaCity">
+            <i class="bx bx-map me-1"></i>Thành phố
+          </label>
+          <input
+            type="text"
+            id="cinemaCity"
+            class="form-control"
+            formControlName="city"
+            placeholder="Nhập thành phố"
+          />
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="cinemaDistrict">
+            <i class="bx bx-map-pin me-1"></i>Quận/Huyện
+          </label>
+          <input
+            type="text"
+            id="cinemaDistrict"
+            class="form-control"
+            formControlName="district"
+            placeholder="Nhập quận/huyện"
+          />
+        </div>
+        <div class="form-check form-switch mb-3">
+          <input
+            class="form-check-input"
+            type="checkbox"
+            formControlName="status"
+            id="editStatus"
+          />
+          <label class="form-check-label" for="editStatus">
+            <i class="bx bx-check-circle me-1"></i>Hoạt động
+          </label>
+        </div>
+        <p-footer class="d-flex justify-content-end gap-2">
+          <button
+            type="button"
+            class="btn btn-outline-secondary"
+            (click)="editVisible = false"
+          >
+            <i class="bx bx-x me-1"></i>Hủy
+          </button>
+          <button type="submit" class="btn btn-primary">
+            <i class="bx bx-save me-1"></i>Lưu
+          </button>
+        </p-footer>
+      </form>
+    </p-dialog>
+
+    <!-- Add Dialog -->
+    <p-dialog
+      header="Thêm rạp mới"
+      [(visible)]="addVisible"
+      [modal]="true"
+      [style]="{ width: '450px' }"
+    >
+      <form [formGroup]="addForm" (ngSubmit)="submitAdd()">
+        <div class="mb-3">
+          <label class="form-label" for="addCinemaName">
+            <i class="bx bx-buildings me-1"></i>Tên rạp
+          </label>
+          <input
+            type="text"
+            id="addCinemaName"
+            class="form-control"
+            formControlName="name"
+            placeholder="Nhập tên rạp"
+          />
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="addCinemaCity">
+            <i class="bx bx-map me-1"></i>Thành phố
+          </label>
+          <input
+            type="text"
+            id="addCinemaCity"
+            class="form-control"
+            formControlName="city"
+            placeholder="Nhập thành phố"
+          />
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="addCinemaDistrict">
+            <i class="bx bx-map-pin me-1"></i>Quận/Huyện
+          </label>
+          <input
+            type="text"
+            id="addCinemaDistrict"
+            class="form-control"
+            formControlName="district"
+            placeholder="Nhập quận/huyện"
+          />
+        </div>
+        <div class="form-check form-switch mb-3">
+          <input
+            class="form-check-input"
+            type="checkbox"
+            formControlName="status"
+            id="addStatus"
+          />
+          <label class="form-check-label" for="addStatus">
+            <i class="bx bx-check-circle me-1"></i>Hoạt động
+          </label>
+        </div>
+        <p-footer class="d-flex justify-content-end gap-2">
+          <button
+            type="button"
+            class="btn btn-outline-secondary"
+            (click)="addVisible = false"
+          >
+            <i class="bx bx-x me-1"></i>Hủy
+          </button>
+          <button type="submit" class="btn btn-primary">
+            <i class="bx bx-plus me-1"></i>Thêm
+          </button>
+        </p-footer>
+      </form>
+    </p-dialog>
+
+    <div class="content-backdrop fade"></div>
+  </div>
+</div>
+
+<p-toast position="top-right"></p-toast>
+<p-confirmDialog key="confirmDialog"></p-confirmDialog>

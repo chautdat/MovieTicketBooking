@@ -1,0 +1,59 @@
+<div class="chat-shell">
+  <div class="chat-wrapper">
+    <!-- Sidebar: customers -->
+    <div class="chat-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-title">Khách hàng</div>
+        <div class="sidebar-sub">Chọn đoạn hội thoại để xem</div>
+      </div>
+      <div class="user-list">
+        <ng-container *ngFor="let user of listUser">
+          <button class="user-item" (click)="changeChat(user.accountId)">
+            <div class="avatar">{{ user.name?.charAt(0) || 'U' }}</div>
+            <div class="user-meta">
+              <div class="user-name">{{ user.name }}</div>
+              <div class="user-status">Đang hoạt động</div>
+            </div>
+          </button>
+        </ng-container>
+      </div>
+    </div>
+
+    <!-- Main chat -->
+    <div class="chat-main">
+      <div class="chat-header">
+        <div>
+          <div class="chat-title">{{ username || 'Chọn khách để chat' }}</div>
+          <div class="chat-sub">Hỗ trợ khách hàng • Trực tuyến</div>
+        </div>
+      </div>
+
+      <div class="chat-body">
+        <div class="message-list">
+          <ng-container *ngFor="let msg of messages">
+            <div
+              class="message-bubble"
+              [ngClass]="{ 'from-admin': msg.role === 0, 'from-user': msg.role === 1 }"
+            >
+              <div class="message-text">{{ msg.message }}</div>
+              <div class="message-time">{{ msg.time || '' }}</div>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+
+      <div class="chat-input-bar">
+        <input
+          type="text"
+          [(ngModel)]="newMessage"
+          class="message-input"
+          placeholder="Nhập tin nhắn..."
+          (keyup.enter)="sendMessage()"
+        />
+        <button (click)="sendMessage()" class="send-button" [disabled]="!newMessage.trim()">
+          Gửi
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

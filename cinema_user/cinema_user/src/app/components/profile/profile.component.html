@@ -1,0 +1,264 @@
+<div class="profile-container">
+  <!-- Profile Header -->
+  <div class="profile-header">
+    <div class="profile-avatar">
+      <div class="avatar-circle">
+        <i class="bx bxs-user"></i>
+      </div>
+      <div class="avatar-info">
+        <h2>{{ account?.username || "User" }}</h2>
+        <p class="user-email">
+          <i class="bx bx-envelope"></i> {{ account?.email }}
+        </p>
+        <span
+          class="badge"
+          [ngClass]="
+            account?.verify === 1 ? 'badge-verified' : 'badge-unverified'
+          "
+        >
+          <i
+            class="bx"
+            [ngClass]="
+              account?.verify === 1 ? 'bx-check-circle' : 'bx-error-circle'
+            "
+          ></i>
+          {{ account?.verify === 1 ? "Đã xác thực" : "Chưa xác thực" }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Form -->
+  <div class="profile-content">
+    <div class="section-header">
+      <i class="bx bx-edit"></i>
+      <h3>Chỉnh sửa thông tin cá nhân</h3>
+    </div>
+
+    <form [formGroup]="updateForm" (ngSubmit)="onSubmit()">
+      <!-- Row 1: Username & Email -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="username">
+            <i class="bx bx-user"></i>
+            {{ "username" | translate }}
+          </label>
+          <input
+            id="username"
+            formControlName="username"
+            type="text"
+            [placeholder]="'username' | translate"
+            class="form-input"
+            pInputText
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="email">
+            <i class="bx bx-envelope"></i>
+            Email
+          </label>
+          <input
+            id="email"
+            formControlName="email"
+            type="email"
+            placeholder="Email"
+            class="form-input"
+            pInputText
+          />
+        </div>
+      </div>
+
+      <!-- Row 2: Phone & Birthday -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="phone">
+            <i class="bx bx-phone"></i>
+            {{ "phone" | translate }}
+          </label>
+          <input
+            id="phone"
+            formControlName="phone"
+            type="tel"
+            [placeholder]="'phone' | translate"
+            class="form-input"
+            pInputText
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="birthday">
+            <i class="bx bx-calendar"></i>
+            {{ "birth" | translate }}
+          </label>
+          <input
+            id="birthday"
+            formControlName="birthday"
+            type="date"
+            class="form-input"
+            pInputText
+          />
+        </div>
+      </div>
+
+      <!-- Gender -->
+      <div class="form-group full-width">
+        <label class="gender-label">
+          <i class="bx bx-male-female"></i>
+          {{ "gender" | translate }}
+        </label>
+        <div class="gender-options">
+          <div
+            class="gender-option"
+            [class.selected]="updateForm.get('gender')?.value === 'Nam'"
+          >
+            <input
+              type="radio"
+              id="male"
+              formControlName="gender"
+              value="Nam"
+            />
+            <label for="male">
+              <i class="bx bx-male"></i>
+              {{ "male" | translate }}
+            </label>
+          </div>
+          <div
+            class="gender-option"
+            [class.selected]="updateForm.get('gender')?.value === 'Nữ'"
+          >
+            <input
+              type="radio"
+              id="female"
+              formControlName="gender"
+              value="Nữ"
+            />
+            <label for="female">
+              <i class="bx bx-female"></i>
+              {{ "female" | translate }}
+            </label>
+          </div>
+          <div
+            class="gender-option"
+            [class.selected]="updateForm.get('gender')?.value === 'Khác'"
+          >
+            <input
+              type="radio"
+              id="other"
+              formControlName="gender"
+              value="Khác"
+            />
+            <label for="other">
+              <i class="bx bx-user"></i>
+              {{ "other" | translate }}
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Password Section -->
+      <div class="password-section">
+        <div class="section-header">
+          <i class="bx bx-lock"></i>
+          <h4>Thay đổi mật khẩu (tùy chọn)</h4>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="currentPassword">
+              <i class="bx bx-key"></i>
+              {{ "current_pass" | translate }}
+            </label>
+            <div class="password-field">
+              <input
+                id="currentPassword"
+                formControlName="currentPassword"
+                [type]="showCurrentPassword ? 'text' : 'password'"
+                [placeholder]="'current_pass' | translate"
+                class="form-input"
+                pInputText
+              />
+              <i
+                class="eye-icon bx"
+                [ngClass]="showCurrentPassword ? 'bx-show' : 'bx-hide'"
+                (click)="togglePasswordVisibility('currentPassword')"
+              ></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="newPassword">
+              <i class="bx bx-lock-alt"></i>
+              {{ "new_pass" | translate }}
+            </label>
+            <div class="password-field">
+              <input
+                id="newPassword"
+                formControlName="newPassword"
+                [type]="showNewPassword ? 'text' : 'password'"
+                [placeholder]="'new_pass' | translate"
+                class="form-input"
+                pInputText
+              />
+              <i
+                class="eye-icon bx"
+                [ngClass]="showNewPassword ? 'bx-show' : 'bx-hide'"
+                (click)="togglePasswordVisibility('newPassword')"
+              ></i>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">
+              <i class="bx bx-lock-open-alt"></i>
+              {{ "confirm_pass" | translate }}
+            </label>
+            <div class="password-field">
+              <input
+                id="confirmPassword"
+                formControlName="confirmPassword"
+                [type]="showConfirmPassword ? 'text' : 'password'"
+                [placeholder]="'confirm_pass' | translate"
+                class="form-input"
+                pInputText
+                pTooltip="{{ 'notice_pass' | translate }}"
+                tooltipPosition="top"
+              />
+              <i
+                class="eye-icon bx"
+                [ngClass]="showConfirmPassword ? 'bx-show' : 'bx-hide'"
+                (click)="togglePasswordVisibility('confirmPassword')"
+              ></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="form-actions">
+        <button
+          type="button"
+          class="btn-cancel"
+          pButton
+          label="Hủy"
+          icon="bx bx-x"
+          title="Hủy chỉnh sửa"
+          (click)="onCancel()"
+        ></button>
+        <button
+          type="submit"
+          class="btn-submit"
+          pButton
+          label="{{ 'update' | translate }}"
+          icon="bx bx-save"
+          title="Cập nhật thông tin"
+          [disabled]="!updateForm.valid"
+        ></button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<p-toast></p-toast>

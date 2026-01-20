@@ -1,0 +1,10 @@
+<div class="container py-5">
+  <div class="card p-4 text-center">
+    <h3 class="mb-3">Kết quả thanh toán</h3>
+    <p class="mb-2">{{ message }}</p>
+    <div *ngIf="status === 'pending'" class="text-primary">Đang kiểm tra...</div>
+    <div *ngIf="status === 'success'" class="text-success">Thanh toán thành công</div>
+    <div *ngIf="status === 'fail'" class="text-danger">Thanh toán thất bại</div>
+    <button pButton class="mt-3" (click)="router.navigate(['/'])">Quay về trang chủ</button>
+  </div>
+</div>

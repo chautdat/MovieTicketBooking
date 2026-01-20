@@ -1,0 +1,61 @@
+<div class="history-page">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">Lịch sử đặt vé</p>
+      <h2>Vé của tôi</h2>
+      <p class="sub">Xem lại vé đã mua và mở chi tiết để dùng mã vé.</p>
+    </div>
+    <div class="actions">
+      <button class="refresh-btn" (click)="loadHistory()" [disabled]="loading">
+        <i class="fas fa-sync-alt" [class.spin]="loading"></i>
+        Tải lại
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="errorMessage" class="empty">
+    <i class="fas fa-ticket-alt"></i>
+    <p>{{ errorMessage }}</p>
+  </div>
+
+  <div *ngIf="!errorMessage" class="history-grid">
+    <div *ngFor="let item of history" class="history-card">
+      <div class="card-left">
+        <div class="movie-cover">
+          <img
+            [src]="item.photo || 'assets/img/placeholder-movie.jpg'"
+            alt=""
+          />
+        </div>
+        <div class="movie-info">
+          <h4>{{ item.movie }}</h4>
+          <p class="cinema">
+            <i class="fas fa-map-marker-alt"></i> {{ item.cinema }} ·
+            {{ item.room }}
+          </p>
+          <p class="time">
+            <i class="far fa-calendar-alt"></i> {{ item.showDate }} ·
+            {{ item.showTime }}
+          </p>
+          <p class="seats">
+            <i class="fas fa-chair"></i> Ghế: {{ seatsText(item) }}
+          </p>
+          <p class="combos">
+            <i class="fas fa-utensils"></i> Combo: {{ combosText(item) }}
+          </p>
+        </div>
+      </div>
+
+      <div class="card-right">
+        <div class="chip">
+          <i class="fas fa-barcode"></i> Vé #{{ item.ticketNumber }}
+        </div>
+        <div class="chip outline">
+          <i class="fas fa-wallet"></i> {{ paymentLabel(item.paymentType) }}
+        </div>
+        <div class="price">{{ item.price | number : "1.0-0" }} đ</div>
+        <button class="primary" (click)="goToTicket(item)">Xem vé</button>
+      </div>
+    </div>
+  </div>
+</div>

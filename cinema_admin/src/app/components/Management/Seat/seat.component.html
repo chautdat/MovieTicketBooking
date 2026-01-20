@@ -1,0 +1,141 @@
+<div class="content-wrapper">
+  <!-- Content -->
+
+  <div class="container-xxl grow container-p-y">
+    <!-- Page Header -->
+    <div class="page-header mb-4">
+      <h4 class="fw-bold">
+        <span class="text-muted fw-light">Quản Lí /</span> Danh sách ghế
+      </h4>
+      <a [routerLink]="['/admin/add-seat']" class="btn btn-primary">
+        <i class="bx bx-plus me-1"></i>Thêm ghế
+      </a>
+    </div>
+
+    <!-- Seats Table Card -->
+    <div class="card">
+      <div
+        class="card-header d-flex justify-content-between align-items-center"
+      >
+        <h5 class="mb-0"><i class="bx bx-chair me-2"></i>Danh sách ghế</h5>
+        <span class="badge bg-label-primary">{{ seats.length }} ghế</span>
+      </div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead>
+              <tr>
+                <th class="text-center">ID</th>
+                <th>Tên ghế</th>
+                <th class="text-center">Phòng</th>
+                <th class="text-center">Loại ghế</th>
+                <th class="text-center">Giá</th>
+                <th class="text-center">Trạng thái</th>
+                <th class="text-center">Hành động</th>
+              </tr>
+            </thead>
+            <tbody>
+              <ng-container *ngFor="let seat of seats">
+                <tr>
+                  <td class="text-center">
+                    <span class="badge bg-label-info">{{ seat.id }}</span>
+                  </td>
+                  <td>
+                    <div class="seat-info">
+                      <i class="bx bx-chair text-primary me-2"></i>
+                      <strong>{{ seat.name }}</strong>
+                    </div>
+                  </td>
+                  <td class="text-center">
+                    <span class="badge bg-label-secondary">
+                      <i class="bx bx-door-open me-1"></i>Phòng
+                      {{ seat.roomId }}
+                    </span>
+                  </td>
+                  <td class="text-center">
+                    <span
+                      class="badge"
+                      [ngClass]="{
+                        'bg-label-warning': seat.seatType === 1,
+                        'bg-label-success': seat.seatType === 2,
+                        'bg-label-info': seat.seatType === 3
+                      }"
+                    >
+                      <i
+                        class="bx me-1"
+                        [ngClass]="{
+                          'bx-chair': seat.seatType === 1,
+                          'bxs-crown': seat.seatType === 2,
+                          'bxs-heart': seat.seatType === 3
+                        }"
+                      ></i>
+                      {{ getSeatTypeName(seat.seatType) }}
+                    </span>
+                  </td>
+                  <td class="text-center">
+                    <span class="price-badge">
+                      <i class="bx bx-money me-1"></i
+                      >{{ seat.price | number : "1.0-0" }} đ
+                    </span>
+                  </td>
+                  <td class="text-center">
+                    <span
+                      class="badge"
+                      [ngClass]="
+                        seat.status ? 'bg-label-success' : 'bg-label-danger'
+                      "
+                    >
+                      <i
+                        class="bx me-1"
+                        [ngClass]="
+                          seat.status ? 'bx-check-circle' : 'bx-x-circle'
+                        "
+                      ></i>
+                      {{ seat.status ? "Khả dụng" : "Đã đặt" }}
+                    </span>
+                  </td>
+                  <td class="text-center">
+                    <div class="d-flex justify-content-center gap-2">
+                      <button
+                        type="button"
+                        class="btn btn-sm btn-icon btn-outline-primary"
+                        (click)="confirmUpdate(seat.id)"
+                        title="Chỉnh sửa ghế"
+                        [attr.aria-label]="'Chỉnh sửa ghế ' + seat.name"
+                      >
+                        <i class="bx bx-edit"></i>
+                      </button>
+                      <button
+                        (click)="confirmDelete(seat.id)"
+                        type="button"
+                        class="btn btn-sm btn-icon btn-outline-danger"
+                        title="Xóa ghế"
+                        [attr.aria-label]="'Xóa ghế ' + seat.name"
+                      >
+                        <i class="bx bx-trash"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </ng-container>
+            </tbody>
+          </table>
+
+          <!-- Empty State -->
+          <div
+            *ngIf="seats.length === 0"
+            class="empty-state text-center text-muted"
+          >
+            <i class="bx bx-chair"></i>
+            <p class="mb-0">Không có ghế nào</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-backdrop fade"></div>
+</div>
+
+<p-toast></p-toast>
+<p-confirmDialog key="confirmDialog"></p-confirmDialog>

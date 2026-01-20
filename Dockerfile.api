@@ -1,0 +1,20 @@
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+WORKDIR /src
+
+# Restore
+COPY cinema/cinema/cinema/*.csproj ./
+RUN dotnet restore "cinema.csproj"
+
+# Build
+COPY cinema/cinema/cinema/. .
+RUN dotnet publish "cinema.csproj" -c Release -o /app/publish
+
+# Runtime
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS final
+WORKDIR /app
+COPY --from=build /app/publish .
+
+ENV ASPNETCORE_URLS=http://+:5113
+EXPOSE 5113
+
+ENTRYPOINT ["dotnet", "cinema.dll"]

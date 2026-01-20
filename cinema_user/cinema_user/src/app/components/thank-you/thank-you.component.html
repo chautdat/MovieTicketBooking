@@ -1,0 +1,214 @@
+<div class="thank-you-page">
+  <!-- Loading -->
+  <div class="loading-container" *ngIf="loading">
+    <i class="pi pi-spin pi-spinner"></i>
+    <span>Đang tải thông tin vé...</span>
+  </div>
+
+  <!-- Error -->
+  <div class="error-container" *ngIf="error && !loading">
+    <i class="pi pi-exclamation-circle"></i>
+    <h2>Có lỗi xảy ra</h2>
+    <p>Không thể tải thông tin vé. Vui lòng thử lại.</p>
+    <button class="btn-home" (click)="goToHome()">Về Trang Chủ</button>
+  </div>
+
+  <!-- Success Content -->
+  <div class="success-container" *ngIf="!loading && !error && ticketDetails">
+    <!-- Success Header -->
+    <div class="success-header">
+      <div class="success-icon">
+        <i class="pi pi-check-circle"></i>
+      </div>
+      <h1>Đặt Vé Thành Công!</h1>
+      <p class="thank-you-text">
+        Cảm ơn bạn đã sử dụng dịch vụ của <strong>CGV Cinema</strong>
+      </p>
+    </div>
+
+    <!-- Ticket Card -->
+    <div class="ticket-card">
+      <div class="ticket-header">
+        <div class="cinema-logo">
+          <span class="cgv">CGV</span>
+          <span class="cinema">CINEMA</span>
+        </div>
+        <div class="ticket-number">
+          <span>Mã vé</span>
+          <strong>#{{ ticketDetails.ticketNumber }}</strong>
+        </div>
+      </div>
+
+      <div class="ticket-divider">
+        <div class="circle left"></div>
+        <div class="dashed-line"></div>
+        <div class="circle right"></div>
+      </div>
+
+      <div class="ticket-body">
+        <!-- Movie Info -->
+        <div class="movie-section">
+          <div
+            class="movie-poster"
+            *ngIf="ticketDetails.booking?.showtime?.movie?.photo"
+          >
+            <img
+              [src]="ticketDetails.booking?.showtime?.movie?.photo"
+              alt="Movie Poster"
+            />
+          </div>
+          <div class="movie-info">
+            <h2 class="movie-title">
+              {{ ticketDetails.booking?.showtime?.movie?.title || "Phim" }}
+            </h2>
+            <div class="movie-meta">
+              <span
+                class="age-badge"
+                *ngIf="ticketDetails.booking?.showtime?.movie?.age"
+              >
+                T{{ ticketDetails.booking?.showtime?.movie?.age }}
+              </span>
+              <span class="format">2D Phụ Đề</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Booking Details -->
+        <div class="booking-details">
+          <div class="detail-row">
+            <div class="detail-item">
+              <i class="pi pi-map-marker"></i>
+              <div class="detail-content">
+                <span class="label">Rạp chiếu</span>
+                <strong>{{
+                  ticketDetails.booking?.showtime?.room?.cinema?.name || "CGV"
+                }}</strong>
+              </div>
+            </div>
+            <div class="detail-item">
+              <i class="pi pi-calendar"></i>
+              <div class="detail-content">
+                <span class="label">Ngày chiếu</span>
+                <strong>{{ ticketDetails.booking?.showtime?.showDate }}</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-row">
+            <div class="detail-item">
+              <i class="pi pi-clock"></i>
+              <div class="detail-content">
+                <span class="label">Giờ chiếu</span>
+                <strong>{{ ticketDetails.booking?.showtime?.showTime }}</strong>
+              </div>
+            </div>
+            <div class="detail-item">
+              <i class="pi pi-th-large"></i>
+              <div class="detail-content">
+                <span class="label">Phòng chiếu</span>
+                <strong>{{
+                  ticketDetails.booking?.showtime?.room?.name || "Phòng 1"
+                }}</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-row seats-row">
+            <div class="detail-item full-width">
+              <i class="pi pi-ticket"></i>
+              <div class="detail-content">
+                <span class="label">Ghế ngồi</span>
+                <strong class="seats">{{ getSeats() }}</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Customer Info -->
+        <div class="customer-section">
+          <h3>Thông tin khách hàng</h3>
+          <div class="customer-info">
+            <div class="info-item">
+              <i class="pi pi-user"></i>
+              <span>{{ ticketDetails.booking?.name }}</span>
+            </div>
+            <div class="info-item">
+              <i class="pi pi-phone"></i>
+              <span>{{ ticketDetails.booking?.phone }}</span>
+            </div>
+            <div class="info-item">
+              <i class="pi pi-envelope"></i>
+              <span>{{ ticketDetails.booking?.email }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment Info -->
+        <div class="payment-section">
+          <div class="payment-method">
+            <span>Phương thức thanh toán:</span>
+            <strong>{{
+              ticketDetails.paymentType === 0
+                ? "Thanh toán tại quầy"
+                : "ZaloPay"
+            }}</strong>
+          </div>
+          <div class="payment-total">
+            <span>Tổng tiền:</span>
+            <strong class="total-price"
+              >{{ ticketDetails.price | number : "1.0-0" }} VNĐ</strong
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- QR Code Section -->
+      <div class="qr-section">
+        <div class="qr-code">
+          <qrcode
+            [qrdata]="ticketDetails.ticketNumber?.toString() || ''"
+            [width]="120"
+            [errorCorrectionLevel]="'M'"
+          ></qrcode>
+        </div>
+        <p>Quét mã QR hoặc đưa mã vé tại quầy để nhận vé</p>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="action-buttons">
+      <button class="btn-print" (click)="printTicket()">
+        <i class="pi pi-print"></i>
+        In Vé
+      </button>
+      <button class="btn-details" (click)="goToTicketDetails()">
+        <i class="pi pi-eye"></i>
+        Xem Chi Tiết
+      </button>
+      <button class="btn-home" (click)="goToHome()">
+        <i class="pi pi-home"></i>
+        Về Trang Chủ
+      </button>
+    </div>
+
+    <!-- Countdown -->
+    <div class="countdown-notice">
+      <i class="pi pi-clock"></i>
+      Tự động chuyển về trang chủ sau <strong>{{ countdown }}</strong> giây
+    </div>
+
+    <!-- Notice -->
+    <div class="notice-section">
+      <h4><i class="pi pi-info-circle"></i> Lưu ý quan trọng</h4>
+      <ul>
+        <li>
+          Vui lòng đến rạp trước giờ chiếu <strong>15-30 phút</strong> để làm
+          thủ tục.
+        </li>
+        <li>Xuất trình mã vé hoặc mã QR tại quầy vé để nhận vé giấy.</li>
+        <li>Vé đã mua không được đổi, trả hoặc hoàn tiền.</li>
+        <li>Thông tin vé đã được gửi đến email của bạn.</li>
+      </ul>
+    </div>
+  </div>
+</div>

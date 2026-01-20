@@ -1,0 +1,972 @@
+/* CGV Cinema Style - White Theme */
+.cgv-booking-page {
+  background: #f5f5f5;
+  min-height: 100vh;
+  font-family: "Roboto", sans-serif;
+}
+.booking-steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  padding: 20px 0;
+  border-bottom: 3px solid #e71a0f;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #999;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.step.active {
+  color: #e71a0f;
+}
+.step.active .step-number {
+  background: #e71a0f;
+  color: #fff;
+}
+.step-number {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+.step-line {
+  width: 80px;
+  height: 2px;
+  background: #ddd;
+  margin: 0 20px;
+}
+.booking-container {
+  display: grid;
+  grid-template-columns: 280px 1fr 320px;
+  max-width: 1400px;
+  margin: 0 auto;
+  min-height: calc(100vh - 80px);
+}
+.movie-info-panel {
+  background: #fff;
+  padding: 25px;
+  border-right: 1px solid #e0e0e0;
+}
+.movie-poster {
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+.movie-poster img {
+  width: 100%;
+  display: block;
+}
+.movie-details {
+  color: #333;
+}
+.movie-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 12px;
+  line-height: 1.3;
+}
+.movie-meta {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.age-rating {
+  background: #e71a0f;
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.format {
+  background: #f0f0f0;
+  color: #666;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+.showtime-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.info-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #666;
+  font-size: 13px;
+}
+.info-row i {
+  color: #e71a0f;
+  width: 18px;
+}
+.seat-selection-panel {
+  background: #f5f5f5;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.screen-container {
+  width: 100%;
+  max-width: 750px;
+  text-align: center;
+  margin-bottom: 50px;
+}
+.screen {
+  width: 100%;
+  height: 12px;
+  background: linear-gradient(180deg, #fff, #888);
+  border-radius: 50% 50% 0 0;
+  transform: perspective(100px) rotateX(-10deg);
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.4);
+}
+.screen-label {
+  display: block;
+  margin-top: 15px;
+  color: #999;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+.seating-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 30px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+.seat-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.row-label {
+  width: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #999;
+  text-align: center;
+}
+.seat {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px 8px 12px 12px;
+  border: none;
+  background: #44c767;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.seat:hover:not(.booked):not(.selected) {
+  transform: scale(1.1);
+  background: #5fd37a;
+}
+/* Tất cả ghế trống cùng 1 màu xanh */
+.seat.vip {
+  background: #44c767;
+  color: #fff;
+}
+.seat.vip:hover:not(.booked):not(.selected) {
+  background: #5fd37a;
+}
+.seat.sweetbox {
+  width: 90px;
+  height: 42px;
+  background: #44c767;
+  color: #fff;
+  border-radius: 10px;
+}
+.seat.sweetbox:hover:not(.booked):not(.selected) {
+  background: #5fd37a;
+}
+.seat.selected {
+  background: #e71a0f !important;
+  color: #fff !important;
+  box-shadow: 0 0 10px rgba(231, 26, 15, 0.5);
+  animation: pulse 1.5s infinite;
+}
+.seat.booked {
+  background: #ccc;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+/* Ghế đang được người khác giữ - màu cam */
+.seat.reserved {
+  background: #ff9800 !important;
+  color: #fff !important;
+  cursor: not-allowed;
+  opacity: 0.9;
+  animation: reservedPulse 2s infinite;
+}
+@keyframes reservedPulse {
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+.seat:disabled {
+  cursor: not-allowed;
+}
+.seat-legend {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 40px;
+  padding: 20px 30px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.legend-seat {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px 6px 8px 8px;
+}
+.legend-seat.available {
+  background: #44c767;
+}
+.legend-seat.selected {
+  background: #e71a0f;
+}
+.legend-seat.booked {
+  background: #ccc;
+}
+.legend-seat.reserved {
+  background: #ff9800;
+}
+/* Ẩn VIP và Sweetbox legend - không phân biệt loại ghế */
+.legend-seat.vip {
+  display: none;
+}
+.legend-seat.sweetbox-legend {
+  display: none;
+}
+.legend-item span {
+  color: #666;
+  font-size: 14px;
+}
+.booking-summary-panel {
+  background: #fff;
+  padding: 25px;
+  border-left: 1px solid #e0e0e0;
+}
+.panel-title {
+  color: #e71a0f;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 25px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #e71a0f;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.form-section {
+  margin-bottom: 25px;
+}
+.form-group {
+  margin-bottom: 18px;
+}
+.form-group label {
+  display: block;
+  color: #666;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  color: #333;
+  font-size: 14px;
+}
+.form-group input:focus {
+  outline: none;
+  border-color: #e71a0f;
+}
+.form-group input::placeholder {
+  color: #999;
+}
+.error-text {
+  color: #e71a0f;
+  font-size: 11px;
+  margin-top: 5px;
+}
+.summary-section {
+  margin-bottom: 25px;
+  padding: 15px;
+  background: #f5f5f5;
+  border-radius: 8px;
+}
+.summary-label {
+  color: #999;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+.selected-seats-display {
+  color: #e71a0f;
+  font-size: 16px;
+  font-weight: 700;
+}
+.combo-section {
+  margin-bottom: 25px;
+}
+.combo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+.combo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: #f5f5f5;
+  border-radius: 6px;
+}
+.combo-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.combo-name {
+  color: #333;
+  font-size: 13px;
+  font-weight: 500;
+}
+.combo-price {
+  color: #e71a0f;
+  font-size: 12px;
+  font-weight: 600;
+}
+.combo-quantity input {
+  width: 60px;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  color: #333;
+  text-align: center;
+}
+.combo-quantity input:focus {
+  outline: none;
+  border-color: #e71a0f;
+}
+.total-section {
+  padding: 20px;
+  background: #e71a0f;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+}
+.total-row span:first-child {
+  font-size: 14px;
+  font-weight: 600;
+}
+.total-amount {
+  font-size: 20px;
+  font-weight: 700;
+}
+.btn-checkout {
+  width: 100%;
+  padding: 16px;
+  background: #e71a0f;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-checkout:hover:not(:disabled) {
+  background: #b91509;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(231, 26, 15, 0.4);
+}
+.btn-checkout:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+.payment-summary {
+  padding: 20px;
+  background: #f5f5f5;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+.payment-total span {
+  color: #666;
+  font-size: 14px;
+}
+.payment-total strong {
+  display: block;
+  color: #e71a0f;
+  font-size: 28px;
+  font-weight: 700;
+  margin-top: 8px;
+}
+.payment-methods {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.payment-method-btn {
+  width: 100%;
+  padding: 16px 20px;
+  border-radius: 8px;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.2s;
+}
+.payment-method-btn.cash {
+  background: #f5f5f5;
+  color: #333;
+  border: 1px solid #ddd;
+}
+.payment-method-btn.cash:hover:not(:disabled) {
+  background: #e0e0e0;
+}
+.payment-method-btn.zalopay {
+  background: #008fe5;
+  color: #fff;
+}
+.payment-method-btn.zalopay:hover:not(:disabled) {
+  background: #0077c2;
+}
+.payment-method-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.processing-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  color: #fff;
+  font-size: 16px;
+}
+.processing-overlay i {
+  font-size: 40px;
+  color: #e71a0f;
+}
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 10px rgba(231, 26, 15, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(231, 26, 15, 0.8);
+  }
+}
+@media (max-width: 1200px) {
+  .booking-container {
+    grid-template-columns: 1fr;
+  }
+  .movie-info-panel {
+    display: none;
+  }
+  .booking-summary-panel {
+    border-left: none;
+    border-top: 1px solid #e0e0e0;
+  }
+}
+@media (max-width: 768px) {
+  .booking-steps {
+    padding: 15px 10px;
+  }
+  .step span {
+    display: none;
+  }
+  .step-line {
+    width: 40px;
+    margin: 0 10px;
+  }
+  .seat {
+    width: 26px;
+    height: 26px;
+    font-size: 8px;
+  }
+  .seat.sweetbox {
+    width: 58px;
+  }
+  .seat-legend {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  .booking-summary-panel {
+    padding: 20px 15px;
+  }
+}
+@media (max-width: 480px) {
+  .seat {
+    width: 22px;
+    height: 22px;
+    font-size: 7px;
+    border-radius: 4px 4px 6px 6px;
+  }
+  .seat.sweetbox {
+    width: 48px;
+  }
+  .row-label {
+    width: 18px;
+    font-size: 10px;
+  }
+  .seating-chart {
+    padding: 10px;
+    gap: 4px;
+  }
+  .seat-row {
+    gap: 2px;
+  }
+}
+
+/* CGV Payment Dialog Style */
+::ng-deep .cgv-payment-dialog {
+  border-radius: 16px !important;
+  overflow: hidden;
+}
+
+::ng-deep .cgv-payment-dialog .p-dialog-header {
+  background: linear-gradient(135deg, #e71a0f 0%, #b91509 100%) !important;
+  color: #fff !important;
+  padding: 20px 24px !important;
+  border-bottom: none !important;
+}
+
+::ng-deep .cgv-payment-dialog .p-dialog-header .p-dialog-title {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+}
+
+::ng-deep .cgv-payment-dialog .p-dialog-header .p-dialog-header-icon {
+  color: #fff !important;
+  width: 32px !important;
+  height: 32px !important;
+}
+
+::ng-deep .cgv-payment-dialog .p-dialog-header .p-dialog-header-icon:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+
+::ng-deep .cgv-payment-dialog .p-dialog-content {
+  padding: 24px !important;
+  background: #fff !important;
+}
+
+::ng-deep .cgv-payment-dialog .payment-summary {
+  padding: 24px;
+  background: linear-gradient(135deg, #fff9e6 0%, #fff3cc 100%);
+  border-radius: 12px;
+  margin-bottom: 24px;
+  text-align: center;
+  border: 2px solid #ffd700;
+}
+
+::ng-deep .cgv-payment-dialog .payment-total span {
+  color: #666;
+  font-size: 14px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+::ng-deep .cgv-payment-dialog .payment-total strong {
+  display: block;
+  color: #e71a0f;
+  font-size: 32px;
+  font-weight: 800;
+}
+
+::ng-deep .cgv-payment-dialog .payment-methods {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+::ng-deep .cgv-payment-dialog .payment-method-btn {
+  width: 100%;
+  padding: 16px 24px;
+  border-radius: 12px;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: all 0.3s;
+}
+
+::ng-deep .cgv-payment-dialog .payment-method-btn.cash {
+  background: #f5f5f5;
+  color: #333;
+  border: 2px solid #ddd;
+}
+
+::ng-deep .cgv-payment-dialog .payment-method-btn.cash:hover:not(:disabled) {
+  background: #e8e8e8;
+  border-color: #ccc;
+  transform: translateY(-2px);
+}
+
+::ng-deep .cgv-payment-dialog .payment-method-btn.zalopay {
+  background: linear-gradient(135deg, #008fe5 0%, #0066b3 100%);
+  color: #fff;
+}
+
+::ng-deep .cgv-payment-dialog .payment-method-btn.zalopay:hover:not(:disabled) {
+  background: linear-gradient(135deg, #0077c2 0%, #005599 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 143, 229, 0.4);
+}
+
+::ng-deep .cgv-payment-dialog .payment-method-btn i {
+  font-size: 20px;
+}
+
+/* ========== STEP ACTIONS ========== */
+.step-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+.btn-next,
+.btn-back {
+  padding: 14px 28px;
+  border-radius: 8px;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-next {
+  background: #e71a0f;
+  color: #fff;
+  margin-left: auto;
+}
+
+.btn-next:hover:not(:disabled) {
+  background: #c51710;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(231, 26, 15, 0.4);
+}
+
+.btn-next:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.btn-back {
+  background: #f5f5f5;
+  color: #666;
+  border: 1px solid #ddd;
+}
+
+.btn-back:hover {
+  background: #e8e8e8;
+}
+
+/* ========== STEP COMPLETED STATE ========== */
+.step.completed {
+  color: #44c767;
+  cursor: pointer;
+}
+
+.step.completed .step-number {
+  background: #44c767;
+  color: #fff;
+}
+
+.step-line.active {
+  background: #44c767;
+}
+
+.step:not(.active):not(.completed) {
+  cursor: default;
+}
+
+/* ========== COMBO SELECTION PANEL (BƯỚC 2) ========== */
+.combo-selection-panel {
+  background: #fff;
+  padding: 30px;
+  flex: 1;
+}
+
+.combo-list-full {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.combo-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 12px;
+  border: 1px solid #eee;
+  transition: all 0.2s;
+}
+
+.combo-card:hover {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border-color: #ddd;
+}
+
+.combo-image {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #e71a0f, #ff6b6b);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.combo-image i {
+  font-size: 32px;
+  color: #fff;
+}
+
+.combo-card .combo-details {
+  flex: 1;
+}
+
+.combo-card .combo-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 8px;
+}
+
+.combo-card .combo-price {
+  font-size: 18px;
+  font-weight: 700;
+  color: #e71a0f;
+}
+
+.combo-quantity-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qty-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  background: #fff;
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.qty-btn:hover {
+  background: #e71a0f;
+  color: #fff;
+  border-color: #e71a0f;
+}
+
+.qty-value {
+  width: 40px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+.no-combo {
+  text-align: center;
+  padding: 40px;
+  color: #999;
+  font-size: 16px;
+}
+
+.no-combo i {
+  font-size: 48px;
+  margin-bottom: 15px;
+  display: block;
+}
+
+/* ========== PAYMENT METHODS INLINE (BƯỚC 3) ========== */
+.payment-methods-inline {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+.payment-options {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.payment-option {
+  flex: 1;
+  padding: 15px 20px;
+  border-radius: 10px;
+  border: 2px solid #ddd;
+  background: #fff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s;
+}
+
+.payment-option i {
+  font-size: 24px;
+  color: #666;
+}
+
+.payment-option span {
+  font-size: 13px;
+  font-weight: 600;
+  color: #666;
+}
+
+.payment-option.selected {
+  border-color: #e71a0f;
+  background: #fff5f5;
+}
+
+.payment-option.selected i,
+.payment-option.selected span {
+  color: #e71a0f;
+}
+
+.payment-option:hover:not(.selected) {
+  border-color: #aaa;
+}
+
+/* ========== ORDER DETAILS (BƯỚC 3) ========== */
+.order-details {
+  background: #f9f9f9;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+.order-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 10px 0;
+  border-bottom: 1px dashed #ddd;
+}
+
+.order-row:last-child {
+  border-bottom: none;
+}
+
+.order-row span {
+  color: #666;
+  font-size: 13px;
+}
+
+.order-row strong {
+  color: #333;
+  font-size: 14px;
+}
+
+.combo-summary-list {
+  text-align: right;
+}
+
+.combo-summary-item {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+/* ========== SELECTED INFO IN MOVIE PANEL ========== */
+.selected-info {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+}
+
+.selected-info .info-row {
+  margin-bottom: 8px;
+}
+
+/* ========== RESPONSIVE - 2 columns khi có combo hoặc payment ========== */
+@media (min-width: 1024px) {
+  .booking-container:has(.combo-selection-panel) {
+    grid-template-columns: 280px 1fr;
+  }
+}

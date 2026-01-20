@@ -1,0 +1,92 @@
+<div class="content-wrapper">
+  <!-- Content -->
+
+  <div class="container-xxl grow container-p-y">
+    <!-- Basic Layout -->
+    <div class="row">
+      <div class="col-xl">
+        <div class="card mb-4">
+          <div
+            class="card-header d-flex justify-content-between align-items-center"
+          >
+            <h5 class="mb-0">Sửa phòng</h5>
+          </div>
+          <div class="card-body">
+            <form [formGroup]="editRoomForm" (ngSubmit)="edit()">
+              <div class="mb-3">
+                <label class="form-label" for="basic-default-fullname"
+                  >Tên phòng</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="name"
+                  id="basic-default-fullname"
+                  placeholder="P1"
+                />
+                <div
+                  *ngIf="
+                    editRoomForm.get('name')?.invalid &&
+                    editRoomForm.get('name')?.touched
+                  "
+                >
+                  <small *ngIf="editRoomForm.get('name')?.errors?.['required']"
+                    >Tên phòng là bắt buộc.</small
+                  >
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="defaultSelect">Chọn rạp</label>
+                <select
+                  id="defaultSelect"
+                  class="form-select"
+                  title="Chọn rạp chiếu"
+                  aria-label="Chọn rạp chiếu"
+                >
+                  <option
+                    *ngFor="let cinema of cinemas"
+                    value="{{ cinema.id }}"
+                  >
+                    {{ cinema.name }}
+                  </option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="basic-default-fullname"
+                  >Số lượng ghế</label
+                >
+                <input
+                  type="number"
+                  formControlName="quantity"
+                  class="form-control"
+                  id="basic-default-fullname"
+                  placeholder="112"
+                />
+                <div
+                  *ngIf="
+                    editRoomForm.get('quantity')?.invalid &&
+                    editRoomForm.get('quantity')?.touched
+                  "
+                >
+                  <small
+                    *ngIf="editRoomForm.get('quantity')?.errors?.['required']"
+                    >Số lượng ghế là bắt buộc.</small
+                  >
+                  <small *ngIf="editRoomForm.get('quantity')?.errors?.['min']"
+                    >Số lượng ghế phải lớn hơn 0.</small
+                  >
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Sửa phòng</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- / Content -->
+
+  <div class="content-backdrop fade"></div>
+</div>
+<p-toast></p-toast>

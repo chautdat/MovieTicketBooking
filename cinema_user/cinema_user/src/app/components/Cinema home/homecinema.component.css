@@ -1,0 +1,111 @@
+/* CGV Cinema Style - White Theme */
+:host {
+  display: block;
+  background: #f5f5f5;
+}
+
+.section.trending {
+  background: #f5f5f5 !important;
+  padding: 40px 0;
+}
+
+.section-heading h2 {
+  color: #333 !important;
+}
+
+/* Date buttons - CGV style */
+.btn-outline-primary {
+  border-color: #e71a0f !important;
+  color: #e71a0f !important;
+  background: #fff !important;
+}
+
+.btn-outline-primary:hover,
+.btn-check:checked + .btn-outline-primary {
+  background: #e71a0f !important;
+  border-color: #e71a0f !important;
+  color: #fff !important;
+}
+
+.custom-radio-group {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.custom-radio-label {
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-size: 16px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.custom-radio-label:hover,
+.custom-radio-label:focus {
+  color: #ffffff;
+}
+
+.custom-radio-label.active {
+  color: #ffffff;
+}
+
+.select-cinema {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 2px solid #e71a0f;
+  background-color: #ffffff;
+  font-size: 16px;
+  color: #333;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url('data:image/svg+xml;charset=US-ASCII,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 6 8 10 12 6"></polyline></svg>');
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.select-cinema:focus {
+  border-color: #b91509;
+  box-shadow: 0 0 8px rgba(231, 26, 15, 0.3);
+  outline: none;
+}
+
+.select-cinema option {
+  padding: 12px;
+  background-color: #ffffff;
+  color: #333;
+  font-size: 16px;
+}
+
+.section-heading {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.select-wrapper {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.select-cinema::after {
+  content: "\25BC";
+  position: absolute;
+  top: 50%;
+  right: 15px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.show-link.disabled {
+  pointer-events: none;
+  color: #b0b0b0 !important;
+  border-color: #d3d3d3 !important;
+  opacity: 0.5;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}

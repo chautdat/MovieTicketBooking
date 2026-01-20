@@ -1,0 +1,255 @@
+<!-- Main Container -->
+<div class="cinema-app">
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="topbar-content">
+      <!-- Left Side -->
+      <div class="topbar-left">
+        <span class="info-item">
+          <i class="fas fa-phone-alt"></i>
+          {{ "hotline" | translate }}
+        </span>
+        <span class="topbar-divider">|</span>
+        <span class="info-item">
+          <i class="fas fa-envelope"></i>
+          {{ "email" | translate }}
+        </span>
+      </div>
+
+      <!-- Right Side -->
+      <div class="topbar-right">
+        <ng-container *ngIf="account">
+          <a [routerLink]="['/profile']" class="topbar-link">
+            <i class="fas fa-user-circle"></i>
+            {{ "tai_khoan" | translate }}
+          </a>
+          <span class="topbar-divider">|</span>
+          <a [routerLink]="['/home']" (click)="clearData()" class="topbar-link">
+            <i class="fas fa-sign-out-alt"></i>
+            {{ "dang_xuat" | translate }}
+          </a>
+        </ng-container>
+        <ng-container *ngIf="!account">
+          <a [routerLink]="['/login']" class="topbar-link">
+            <i class="fas fa-sign-in-alt"></i>
+            {{ "dang_nhap" | translate }}
+          </a>
+          <span class="topbar-divider">|</span>
+          <a [routerLink]="['/login']" class="topbar-link highlight">
+            <i class="fas fa-user-plus"></i>
+            {{ "dang_ky" | translate }}
+          </a>
+        </ng-container>
+        <span class="topbar-divider">|</span>
+        <div class="language-selector">
+          <select
+            [(ngModel)]="selectedLanguage"
+            (change)="switchLanguage(selectedLanguage)"
+          >
+            <option value="vi">🇻🇳 VI</option>
+            <option value="en">🇺🇸 EN</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="navbar-content">
+      <!-- Left: Logo -->
+      <a [routerLink]="['/home']" class="logo">
+        <div class="logo-icon">
+          <img src="assets/img/aaaaaa.png" alt="Logo" />
+        </div>
+        <div class="logo-text">
+          <span class="logo-main">DQP CINEMA</span>
+          <span class="logo-tagline">Experience The Magic</span>
+        </div>
+      </a>
+
+      <!-- Mobile Toggle Button -->
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarMain"
+      >
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <!-- Collapsible Content -->
+      <div class="collapse navbar-collapse" id="navbarMain">
+        <!-- Center: Navigation Links -->
+        <div class="nav-center">
+          <a
+            [routerLink]="['/home']"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="nav-link"
+          >
+            <i class="fas fa-home"></i>
+            <span>{{ "home" | translate }}</span>
+          </a>
+          <a
+            [routerLink]="['/news']"
+            routerLinkActive="active"
+            class="nav-link"
+          >
+            <i class="fas fa-film"></i>
+            <span>{{ "now_showing" | translate }}</span>
+          </a>
+          <a
+            [routerLink]="['/chat']"
+            routerLinkActive="active"
+            class="nav-link"
+          >
+            <i class="fas fa-comments"></i>
+            <span>{{ "chat" | translate }}</span>
+          </a>
+          <a
+            [routerLink]="['/pricing']"
+            routerLinkActive="active"
+            class="nav-link"
+          >
+            <i class="fas fa-info-circle"></i>
+            <span>{{ "information" | translate }}</span>
+          </a>
+          <a
+            *ngIf="account"
+            [routerLink]="['/tickets/history']"
+            routerLinkActive="active"
+            class="nav-link"
+          >
+            <i class="fas fa-ticket-alt"></i>
+            <span>Lịch sử vé</span>
+          </a>
+        </div>
+
+        <!-- Right: Search + CTA -->
+        <div class="nav-right">
+          <div class="search-wrapper">
+            <i class="fas fa-search"></i>
+            <p-autoComplete
+              [(ngModel)]="movie"
+              [suggestions]="filteredMovies"
+              (completeMethod)="filterMovies($event)"
+              field="title"
+              placeholder="{{ 'search_placeholder' | translate }}"
+              (onSelect)="onMovieSelect($event)"
+            />
+          </div>
+          <a [routerLink]="['/cinema']" class="cta-btn">
+            <i class="fas fa-ticket-alt"></i>
+            <span>{{ "buy_tickets" | translate }}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-container">
+        <div class="footer-grid">
+          <!-- Brand -->
+          <div class="footer-brand">
+            <div class="brand-logo">
+              <img src="assets/img/aaaaaa.png" alt="Logo" />
+              <h3>DQP CINEMA</h3>
+            </div>
+            <p class="brand-desc">{{ "company_name" | translate }}</p>
+            <div class="social-links">
+              <a href="https://github.com/" class="social-btn"
+                ><i class="fab fa-github"></i
+              ></a>
+              <a href="https://www.facebook.com/" class="social-btn"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a href="https://www.youtube.com/" class="social-btn"
+                ><i class="fab fa-youtube"></i
+              ></a>
+              <a href="https://www.instagram.com/" class="social-btn"
+                ><i class="fab fa-instagram"></i
+              ></a>
+            </div>
+          </div>
+
+          <!-- Contact -->
+          <div class="footer-col">
+            <h4>{{ "footer_location" | translate }}</h4>
+            <ul class="contact-list">
+              <li>
+                <i class="fas fa-map-marker-alt"></i
+                ><span>{{ "dia_chi" | translate }}</span>
+              </li>
+              <li>
+                <i class="fas fa-phone-alt"></i
+                ><span>{{ "hotline" | translate }}</span>
+              </li>
+              <li>
+                <i class="fas fa-envelope"></i
+                ><span>{{ "email" | translate }}</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Hours -->
+          <div class="footer-col">
+            <h4>{{ "footer_hours" | translate }}</h4>
+            <div class="hours-block">
+              <div class="hour-item">
+                <span class="label">{{ "weekday_hours" | translate }}</span>
+                <span class="value">{{ "weekday_times" | translate }}</span>
+              </div>
+              <div class="hour-item">
+                <span class="label">{{ "sunday_hours" | translate }}</span>
+                <span class="value">{{ "sunday_times" | translate }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subscribe -->
+          <div class="footer-col">
+            <h4>{{ "ready_to_connect" | translate }}</h4>
+            <p class="subscribe-text">
+              Theo dõi để nhận thông báo phim mới nhất!
+            </p>
+            <button class="subscribe-btn" (click)="follow()">
+              <i
+                class="fas"
+                [ngClass]="isFollowed ? 'fa-bell-slash' : 'fa-bell'"
+              ></i>
+              {{ isFollowed ? "Bỏ theo dõi" : "Theo dõi ngay" }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <p>&copy; 2024 DQP Cinema. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Điều khoản</a>
+          <a href="#">Chính sách</a>
+          <a href="#">Hỗ trợ</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top (CSS only) -->
+  <a href="#" class="back-to-top">
+    <i class="fas fa-arrow-up"></i>
+  </a>
+</div>
+
+<p-toast></p-toast>

@@ -1,0 +1,160 @@
+<div class="content-wrapper">
+  <!-- Content -->
+
+  <div class="container-xxl grow container-p-y">
+    <!-- Page Header -->
+    <div class="page-header mb-4">
+      <h4 class="fw-bold">
+        <span class="text-muted fw-light">Quản Lí /</span> Suất Chiếu
+      </h4>
+      <a [routerLink]="['/admin/add-showtime']" class="btn btn-primary">
+        <i class="bx bx-plus me-1"></i>Thêm Suất Chiếu
+      </a>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="card mb-4">
+      <div class="card-body">
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <label class="form-label fw-semibold mb-2">
+              <i class="bx bx-filter-alt me-1"></i>Lọc theo rạp phim
+            </label>
+            <p-dropdown
+              [options]="cinemas"
+              [(ngModel)]="selectedCinema"
+              optionLabel="name"
+              placeholder="Chọn rạp để xem suất chiếu"
+              (onChange)="onCinemaChange($event.value)"
+              [style]="{ width: '100%' }"
+              [showClear]="true"
+            ></p-dropdown>
+          </div>
+          <div class="col-md-6 text-end">
+            <div class="stats-info">
+              <span class="badge bg-label-primary me-2">
+                <i class="bx bx-movie-play me-1"></i>
+                Tổng: {{ filteredShowtimes?.length || 0 }} suất chiếu
+              </span>
+              <button
+                class="btn btn-sm btn-outline-secondary"
+                (click)="sort()"
+                title="Sắp xếp"
+              >
+                <i class="bx bx-sort me-1"></i>Sắp xếp theo ID
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Showtimes Table -->
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0">
+          <i class="bx bx-list-ul me-2"></i>Danh Sách Suất Chiếu
+        </h5>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover">
+          <thead class="table-light">
+            <tr>
+              <th class="text-center" width="80">Mã</th>
+              <th width="120">Poster</th>
+              <th>Tên Phim</th>
+              <th>Rạp</th>
+              <th width="150">Thời Gian</th>
+              <th>Phụ Đề</th>
+              <th class="text-center" width="120">Trạng thái</th>
+              <th class="text-center" width="120">Hành động</th>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-container *ngFor="let showtime of filteredShowtimes">
+              <tr>
+                <td class="text-center">
+                  <span class="badge bg-label-info">{{ showtime.id }}</span>
+                </td>
+                <td>
+                  <img
+                    class="showtime-poster"
+                    [src]="showtime.photo"
+                    [alt]="'Poster phim ' + showtime.title"
+                    title="Poster phim"
+                    [attr.title]="showtime.title || 'Poster phim'"
+                  />
+                </td>
+                <td>
+                  <div class="movie-info">
+                    <h6 class="mb-0">{{ showtime.title }}</h6>
+                  </div>
+                </td>
+                <td>
+                  <span class="text-muted">
+                    <i class="bx bx-building me-1"></i>{{ showtime.cinemaName }}
+                  </span>
+                </td>
+                <td>
+                  <span class="text-muted">
+                    <i class="bx bx-calendar me-1"></i>{{ showtime.showDate }}
+                  </span>
+                </td>
+                <td>
+                  <span class="badge bg-label-secondary">{{
+                    showtime.subName
+                  }}</span>
+                </td>
+                <td class="text-center">
+                  <span
+                    class="badge"
+                    [class.bg-success]="showtime.status"
+                    [class.bg-secondary]="!showtime.status"
+                  >
+                    {{ showtime.status ? "Hoạt động" : "Dừng" }}
+                  </span>
+                </td>
+                <td class="text-center">
+                  <div class="d-flex gap-1 justify-content-center">
+                    <button
+                      (click)="confirmUpdate(showtime.id)"
+                      type="button"
+                      class="btn btn-sm btn-icon btn-outline-primary"
+                      title="Chỉnh sửa suất chiếu"
+                      [attr.aria-label]="
+                        'Chỉnh sửa suất chiếu ' + showtime.title
+                      "
+                    >
+                      <i class="bx bx-edit"></i>
+                    </button>
+                    <button
+                      (click)="confirmDelete(showtime.id)"
+                      type="button"
+                      class="btn btn-sm btn-icon btn-outline-danger"
+                      title="Xóa suất chiếu"
+                      [attr.aria-label]="'Xóa suất chiếu ' + showtime.title"
+                    >
+                      <i class="bx bx-trash"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </ng-container>
+            <tr *ngIf="!filteredShowtimes || filteredShowtimes.length === 0">
+              <td colspan="8" class="text-center py-5">
+                <div class="empty-state">
+                  <i class="bx bx-movie-play bx-lg text-muted mb-3"></i>
+                  <p class="text-muted mb-0">Không có suất chiếu nào</p>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="content-backdrop fade"></div>
+  </div>
+  <p-toast></p-toast>
+  <p-confirmDialog key="confirmDialog"></p-confirmDialog>
+</div>

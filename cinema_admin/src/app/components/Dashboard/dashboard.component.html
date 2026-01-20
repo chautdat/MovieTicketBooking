@@ -1,0 +1,324 @@
+<!-- Content wrapper -->
+<div class="content-wrapper">
+  <!-- Welcome Banner -->
+  <div class="welcome-banner">
+    <div class="welcome-content">
+      <div class="welcome-text">
+        <h1 class="welcome-title">
+          <i class="bx bx-movie-play"></i>
+          Chào mừng đến với DOP Cinema
+        </h1>
+        <p class="welcome-subtitle">
+          Trang của bạn có <span class="highlight">0 lượt</span> truy cập trong
+          ngày hôm nay!
+        </p>
+        <p class="welcome-description">
+          Quản lý rạp phim hiện đại, chuyên nghiệp và dễ dàng hơn bao giờ hết
+        </p>
+        <div class="welcome-actions">
+          <button class="btn-gradient" [routerLink]="['/admin/showtime']">
+            <i class="bx bx-calendar"></i>
+            Xem suất chiếu
+          </button>
+          <button
+            class="btn-gradient-outline"
+            [routerLink]="['/admin/add-combo']"
+          >
+            <i class="bx bx-plus-circle"></i>
+            Thêm combo ưu đãi
+          </button>
+        </div>
+      </div>
+      <div class="welcome-illustration">
+        <i class="bx bx-movie"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon purple">
+        <i class="bx bx-film"></i>
+      </div>
+      <div class="stat-info">
+        <h3>{{ movies?.length || 0 }}</h3>
+        <p>Phim đang chiếu</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon blue">
+        <i class="bx bx-user"></i>
+      </div>
+      <div class="stat-info">
+        <h3>0</h3>
+        <p>Khách hàng</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon green">
+        <i class="bx bx-purchase-tag"></i>
+      </div>
+      <div class="stat-info">
+        <h3>0</h3>
+        <p>Vé đã bán</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon orange">
+        <i class="bx bx-dollar-circle"></i>
+      </div>
+      <div class="stat-info">
+        <h3>0đ</h3>
+        <p>Doanh thu</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Movies Section -->
+  <div class="section-header">
+    <div>
+      <h2 class="section-title">
+        <i class="bx bx-star"></i>
+        Top phim đang chiếu tại rạp
+      </h2>
+      <p class="section-subtitle">Quản lý danh sách phim hiện tại</p>
+    </div>
+    <button class="btn-add-movie" [routerLink]="['/admin/movie']">
+      <i class="bx bx-plus"></i>
+      Thêm phim mới
+    </button>
+  </div>
+
+  <!-- Movies Grid -->
+  <div class="movies-grid">
+    <ng-container *ngFor="let movie of paginatedMovies">
+      <div class="movie-card">
+        <!-- Movie Poster -->
+        <div class="movie-poster-wrapper">
+          <img
+            [src]="movie.photo"
+            [alt]="movie.title"
+            [attr.title]="movie.title"
+            title="Movie Poster"
+            class="movie-poster"
+          />
+          <div class="movie-overlay">
+            <button
+              class="play-btn"
+              (click)="setVideo(movie.trailer)"
+              data-bs-toggle="modal"
+              data-bs-target="#youTubeModal"
+              title="Xem trailer"
+              aria-label="Xem trailer phim"
+            >
+              <i class="bx bx-play"></i>
+            </button>
+          </div>
+          <div class="duration-badge">
+            <i class="bx bx-time-five"></i>
+            {{ movie.duration }}
+          </div>
+        </div>
+
+        <!-- Movie Info -->
+        <div class="movie-info">
+          <div class="movie-header">
+            <h3 class="movie-title">{{ movie.title }}</h3>
+            <div class="dropdown">
+              <button
+                class="btn-menu"
+                data-bs-toggle="dropdown"
+                [attr.id]="'dropdownMenuButton' + movie.id"
+                aria-expanded="false"
+                title="Menu tùy chọn"
+                aria-label="Menu tùy chọn phim"
+              >
+                <i class="bx bx-dots-vertical-rounded"></i>
+              </button>
+              <ul
+                class="dropdown-menu dropdown-menu-end"
+                [attr.aria-labelledby]="'dropdownMenuButton' + movie.id"
+              >
+                <li>
+                  <a class="dropdown-item" (click)="confirmUpdate(movie.id)">
+                    <i class="bx bx-edit"></i>
+                    Chỉnh sửa
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item text-danger"
+                    (click)="confirmDelete(movie.id)"
+                  >
+                    <i class="bx bx-trash"></i>
+                    Xóa
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="movie-meta">
+            <span class="meta-item">
+              <i class="bx bx-category"></i>
+              {{ movie.genre }}
+            </span>
+          </div>
+
+          <div class="movie-actors">
+            <i class="bx bx-user-circle"></i>
+            <p>{{ movie.actor }}</p>
+          </div>
+
+          <div class="movie-actions">
+            <button
+              class="btn-action primary"
+              (click)="setVideo(movie.trailer)"
+              data-bs-toggle="modal"
+              data-bs-target="#youTubeModal"
+            >
+              <i class="bx bx-play-circle"></i>
+              Trailer
+            </button>
+            <button
+              class="btn-action secondary"
+              (click)="loadRating(movie.id)"
+              data-bs-toggle="offcanvas"
+              data-bs-target="#offcanvasBottom"
+            >
+              <i class="bx bx-star"></i>
+              Rating
+            </button>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+
+  <!-- Pagination -->
+  <nav
+    aria-label="Page navigation"
+    class="pagination-container"
+    *ngIf="totalPages > 1"
+  >
+    <ul class="pagination-custom">
+      <li [class.disabled]="currentPage === 1">
+        <a (click)="changePage(currentPage - 1)" class="page-btn prev">
+          <i class="bx bx-chevron-left"></i>
+        </a>
+      </li>
+      <li
+        *ngFor="let page of [].constructor(totalPages); let i = index"
+        [class.active]="currentPage === i + 1"
+      >
+        <a (click)="changePage(i + 1)" class="page-btn">{{ i + 1 }}</a>
+      </li>
+      <li [class.disabled]="currentPage === totalPages">
+        <a (click)="changePage(currentPage + 1)" class="page-btn next">
+          <i class="bx bx-chevron-right"></i>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Trailer Modal -->
+  <div
+    class="modal fade"
+    id="youTubeModal"
+    tabindex="-1"
+    aria-labelledby="exampleModalLabel"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">
+            <i class="bx bx-play-circle"></i>
+            Video Trailer
+          </h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          ></button>
+        </div>
+        <div class="modal-body">
+          <iframe
+            height="450"
+            width="100%"
+            [src]="videoUrl"
+            frameborder="0"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rating Offcanvas -->
+  <div
+    class="offcanvas offcanvas-bottom"
+    tabindex="-1"
+    id="offcanvasBottom"
+    aria-labelledby="offcanvasBottomLabel"
+  >
+    <div class="offcanvas-header">
+      <h5 id="offcanvasBottomLabel" class="offcanvas-title">
+        <i class="bx bx-star"></i>
+        Đánh giá về phim
+      </h5>
+      <button
+        type="button"
+        class="btn-close text-reset"
+        data-bs-dismiss="offcanvas"
+        aria-label="Close"
+      ></button>
+    </div>
+    <div class="offcanvas-body">
+      <table class="table rating-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Tài Khoản</th>
+            <th>Nội dung</th>
+            <th>Đánh giá</th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-container *ngFor="let rating of ratings">
+            <tr>
+              <td>{{ rating.id }}</td>
+              <td>{{ rating.accountId }}</td>
+              <td>{{ rating.comment }}</td>
+              <td>
+                <p-rating
+                  [(ngModel)]="rating.rate"
+                  [readonly]="true"
+                  [cancel]="false"
+                ></p-rating>
+              </td>
+            </tr>
+          </ng-container>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="admin-footer">
+    <div class="footer-content">
+      <p>
+        ©
+        <script>
+          document.write(new Date().getFullYear());
+        </script>
+        2025, made with ❤️ by <strong>DOP Cinema Team</strong>
+      </p>
+    </div>
+  </footer>
+</div>
+
+<p-toast></p-toast>
+<p-confirmDialog key="confirmDialog"></p-confirmDialog>

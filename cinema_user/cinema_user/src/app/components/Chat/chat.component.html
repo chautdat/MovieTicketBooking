@@ -1,0 +1,60 @@
+<!-- CGV Style Chat -->
+<div class="cgv-chat-page">
+  <div class="chat-wrapper">
+    <!-- Chat Header -->
+    <div class="chat-header">
+      <div class="header-info">
+        <div class="avatar">
+          <i class="fas fa-headset"></i>
+        </div>
+        <div class="info">
+          <h3>Hỗ trợ khách hàng</h3>
+          <span class="status"><i class="fas fa-circle"></i> Trực tuyến</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat Messages -->
+    <div class="chat-messages">
+      <div class="welcome-message" *ngIf="messages.length === 0">
+        <i class="fas fa-comments"></i>
+        <p>Chào mừng bạn đến với hỗ trợ CGV Cinema!</p>
+        <span>Hãy gửi tin nhắn để được hỗ trợ</span>
+      </div>
+
+      <ng-container *ngFor="let msg of messages">
+        <!-- Sent Message (User) -->
+        <div class="message sent" *ngIf="msg.role == 1">
+          <div class="message-content">
+            <p>{{ msg.message }}</p>
+            <span class="time">{{ msg.time }}</span>
+          </div>
+        </div>
+
+        <!-- Received Message (Admin) -->
+        <div class="message received" *ngIf="msg.role == 0">
+          <div class="message-avatar">
+            <i class="fas fa-headset"></i>
+          </div>
+          <div class="message-content">
+            <p>{{ msg.message }}</p>
+            <span class="time">{{ msg.time }}</span>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+
+    <!-- Chat Input -->
+    <div class="chat-input">
+      <input
+        type="text"
+        [(ngModel)]="newMessage"
+        placeholder="Nhập tin nhắn của bạn..."
+        (keyup.enter)="sendMessage()"
+      />
+      <button (click)="sendMessage()" [disabled]="!newMessage?.trim()">
+        <i class="fas fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+</div>

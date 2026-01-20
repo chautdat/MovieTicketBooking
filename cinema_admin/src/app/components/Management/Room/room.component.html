@@ -1,0 +1,121 @@
+<div class="content-wrapper">
+  <!-- Content -->
+
+  <div class="container-xxl grow container-p-y">
+    <!-- Page Header -->
+    <div class="page-header mb-4">
+      <h4 class="fw-bold">
+        <span class="text-muted fw-light">Quản Lí /</span> Danh sách phòng chiếu
+      </h4>
+      <a [routerLink]="['/admin/add-room']" class="btn btn-primary">
+        <i class="bx bx-plus me-1"></i>Thêm phòng
+      </a>
+    </div>
+
+    <!-- Rooms Table Card -->
+    <div class="card">
+      <div
+        class="card-header d-flex justify-content-between align-items-center"
+      >
+        <h5 class="mb-0">
+          <i class="bx bx-door-open me-2"></i>Danh sách phòng chiếu
+        </h5>
+        <span class="badge bg-label-primary">{{ rooms.length }} phòng</span>
+      </div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead>
+              <tr>
+                <th class="text-center">ID</th>
+                <th>Tên phòng</th>
+                <th>Rạp chiếu</th>
+                <th class="text-center">Số ghế</th>
+                <th class="text-center">Trạng thái</th>
+                <th class="text-center">Hành động</th>
+              </tr>
+            </thead>
+            <tbody>
+              <ng-container *ngFor="let room of rooms">
+                <tr>
+                  <td class="text-center">
+                    <span class="badge bg-label-info">{{ room.id }}</span>
+                  </td>
+                  <td>
+                    <div class="room-info">
+                      <i class="bx bx-door-open text-primary me-2"></i>
+                      <strong>{{ room.name }}</strong>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="cinema-info">
+                      <i class="bx bx-buildings text-secondary me-2"></i>
+                      {{ room.cinema }}
+                    </div>
+                  </td>
+                  <td class="text-center">
+                    <span class="badge bg-label-secondary">
+                      <i class="bx bx-chair me-1"></i>{{ room.quantity }}
+                    </span>
+                  </td>
+                  <td class="text-center">
+                    <span
+                      class="badge"
+                      [ngClass]="
+                        room.status ? 'bg-label-success' : 'bg-label-danger'
+                      "
+                    >
+                      <i
+                        class="bx me-1"
+                        [ngClass]="
+                          room.status ? 'bx-check-circle' : 'bx-x-circle'
+                        "
+                      ></i>
+                      {{ room.status ? "Hoạt động" : "Ngưng hoạt động" }}
+                    </span>
+                  </td>
+                  <td class="text-center">
+                    <div class="d-flex justify-content-center gap-2">
+                      <button
+                        (click)="confirmUpdate(room.id)"
+                        type="button"
+                        class="btn btn-sm btn-icon btn-outline-primary"
+                        title="Chỉnh sửa phòng"
+                        [attr.aria-label]="'Chỉnh sửa phòng ' + room.name"
+                      >
+                        <i class="bx bx-edit"></i>
+                      </button>
+                      <button
+                        (click)="confirmDelete(room.id)"
+                        type="button"
+                        class="btn btn-sm btn-icon btn-outline-danger"
+                        title="Xóa phòng"
+                        [attr.aria-label]="'Xóa phòng ' + room.name"
+                      >
+                        <i class="bx bx-trash"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </ng-container>
+            </tbody>
+          </table>
+
+          <!-- Empty State -->
+          <div
+            *ngIf="rooms.length === 0"
+            class="empty-state text-center text-muted"
+          >
+            <i class="bx bx-door-open"></i>
+            <p class="mb-0">Không có phòng chiếu nào</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-backdrop fade"></div>
+</div>
+
+<p-toast></p-toast>
+<p-confirmDialog key="confirmDialog"></p-confirmDialog>

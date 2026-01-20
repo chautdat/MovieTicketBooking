@@ -1,0 +1,342 @@
+<!-- CGV STYLE - MOVIE DETAILS PAGE -->
+<div class="cgv-movie-detail">
+  <!-- HERO SECTION: Movie Info -->
+  <div class="hero-section">
+    <div
+      class="hero-backdrop"
+      [style.background-image]="'url(' + movie.photo + ')'"
+    ></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="movie-poster-wrapper">
+        <img [src]="movie.photo" [alt]="movie.title" class="movie-poster" />
+        <span class="age-badge">T{{ movie.age }}</span>
+      </div>
+      <div class="movie-info">
+        <h1 class="movie-title">{{ movie.title }}</h1>
+        <div class="movie-rating">
+          <i class="fas fa-star"></i>
+          <span class="rating-score">{{ averageStars.toFixed(1) }}</span>
+          <span class="rating-text">/ 5</span>
+        </div>
+        <p class="movie-description">{{ movie.description }}</p>
+        <div class="movie-meta-grid">
+          <div class="meta-item">
+            <i class="fas fa-user"></i>
+            <div class="meta-content">
+              <span class="meta-label">Đạo diễn</span>
+              <span class="meta-value">{{ movie.director }}</span>
+            </div>
+          </div>
+          <div class="meta-item">
+            <i class="fas fa-users"></i>
+            <div class="meta-content">
+              <span class="meta-label">Diễn viên</span>
+              <span class="meta-value">{{ movie.actor }}</span>
+            </div>
+          </div>
+          <div class="meta-item">
+            <i class="fas fa-film"></i>
+            <div class="meta-content">
+              <span class="meta-label">Thể loại</span>
+              <span class="meta-value">{{ movie.genre }}</span>
+            </div>
+          </div>
+          <div class="meta-item">
+            <i class="fas fa-building"></i>
+            <div class="meta-content">
+              <span class="meta-label">Nhà sản xuất</span>
+              <span class="meta-value">{{ movie.publisher }}</span>
+            </div>
+          </div>
+          <div class="meta-item">
+            <i class="fas fa-clock"></i>
+            <div class="meta-content">
+              <span class="meta-label">Thời lượng</span>
+              <span class="meta-value">{{ movie.duration }} phút</span>
+            </div>
+          </div>
+          <div class="meta-item">
+            <i class="fas fa-calendar"></i>
+            <div class="meta-content">
+              <span class="meta-label">Khởi chiếu</span>
+              <span class="meta-value">{{ formattedReleaseDate }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHOWTIME SECTION -->
+  <div class="showtime-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fas fa-ticket-alt"></i> LỊCH CHIẾU
+        </h2>
+      </div>
+
+      <!-- Cinema Select -->
+      <div class="cinema-select-wrapper">
+        <i class="fas fa-map-marker-alt"></i>
+        <select class="cinema-select" (change)="selectCinema($event)">
+          <ng-container *ngFor="let cinema of cinemas">
+            <option [value]="cinema.id">{{ cinema.name }}</option>
+          </ng-container>
+        </select>
+      </div>
+
+      <!-- Date Picker -->
+      <div class="date-picker">
+        <input
+          (click)="check($event)"
+          [value]="date1 | date : 'dd/MM/yyyy'"
+          type="radio"
+          class="date-radio"
+          name="dateSelect"
+          id="date1"
+          checked
+        />
+        <label class="date-btn" for="date1">
+          <span class="day">{{ date1 | date : "EEE" }}</span>
+          <span class="date">{{ date1 | date : "dd/MM" }}</span>
+        </label>
+
+        <input
+          (click)="check($event)"
+          [value]="date2 | date : 'dd/MM/yyyy'"
+          type="radio"
+          class="date-radio"
+          name="dateSelect"
+          id="date2"
+        />
+        <label class="date-btn" for="date2">
+          <span class="day">{{ date2 | date : "EEE" }}</span>
+          <span class="date">{{ date2 | date : "dd/MM" }}</span>
+        </label>
+
+        <input
+          (click)="check($event)"
+          [value]="date3 | date : 'dd/MM/yyyy'"
+          type="radio"
+          class="date-radio"
+          name="dateSelect"
+          id="date3"
+        />
+        <label class="date-btn" for="date3">
+          <span class="day">{{ date3 | date : "EEE" }}</span>
+          <span class="date">{{ date3 | date : "dd/MM" }}</span>
+        </label>
+
+        <input
+          (click)="check($event)"
+          [value]="date4 | date : 'dd/MM/yyyy'"
+          type="radio"
+          class="date-radio"
+          name="dateSelect"
+          id="date4"
+        />
+        <label class="date-btn" for="date4">
+          <span class="day">{{ date4 | date : "EEE" }}</span>
+          <span class="date">{{ date4 | date : "dd/MM" }}</span>
+        </label>
+
+        <input
+          (click)="check($event)"
+          [value]="date5 | date : 'dd/MM/yyyy'"
+          type="radio"
+          class="date-radio"
+          name="dateSelect"
+          id="date5"
+        />
+        <label class="date-btn" for="date5">
+          <span class="day">{{ date5 | date : "EEE" }}</span>
+          <span class="date">{{ date5 | date : "dd/MM" }}</span>
+        </label>
+
+        <input
+          (click)="check($event)"
+          [value]="date6 | date : 'dd/MM/yyyy'"
+          type="radio"
+          class="date-radio"
+          name="dateSelect"
+          id="date6"
+        />
+        <label class="date-btn" for="date6">
+          <span class="day">{{ date6 | date : "EEE" }}</span>
+          <span class="date">{{ date6 | date : "dd/MM" }}</span>
+        </label>
+
+        <input
+          (click)="check($event)"
+          [value]="date7 | date : 'dd/MM/yyyy'"
+          type="radio"
+          class="date-radio"
+          name="dateSelect"
+          id="date7"
+        />
+        <label class="date-btn" for="date7">
+          <span class="day">{{ date7 | date : "EEE" }}</span>
+          <span class="date">{{ date7 | date : "dd/MM" }}</span>
+        </label>
+      </div>
+
+      <!-- Showtime List -->
+      <div class="showtime-list">
+        <ng-container *ngFor="let movie of movies">
+          <div class="showtime-card" *ngIf="movie.showtimes.length != 0">
+            <div class="showtime-movie-info">
+              <img
+                [src]="movie.photo"
+                [alt]="movie.title"
+                class="showtime-poster"
+              />
+              <div class="showtime-details">
+                <h3 class="showtime-title">{{ movie.title }}</h3>
+                <div class="showtime-meta">
+                  <span
+                    ><i class="fas fa-clock"></i>
+                    {{ movie.duration }} phút</span
+                  >
+                  <span><i class="fas fa-film"></i> {{ movie.genre }}</span>
+                </div>
+              </div>
+            </div>
+            <div class="showtime-times">
+              <ng-container *ngFor="let sub of movie.subs">
+                <div class="sub-group">
+                  <span class="sub-label">{{ sub.subName }}</span>
+                  <div class="time-buttons">
+                    <ng-container *ngFor="let showTime of movie.showtimes">
+                      <a
+                        *ngIf="showTime.subId == sub.subId"
+                        [routerLink]="['/buy-ticket', showTime.id]"
+                        class="time-btn"
+                        [class.disabled]="checkHours(showTime.showDate)"
+                      >
+                        {{ getFormattedDate(showTime.showDate) }}
+                      </a>
+                    </ng-container>
+                  </div>
+                </div>
+              </ng-container>
+            </div>
+          </div>
+        </ng-container>
+
+        <!-- No Showtime -->
+        <div class="no-showtime" *ngIf="movies.length == 0">
+          <i class="fas fa-film"></i>
+          <p>Xin lỗi, không có suất chiếu nào cho ngày này.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRAILER SECTION -->
+  <div class="trailer-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fas fa-play-circle"></i> TRAILER
+        </h2>
+      </div>
+      <div class="trailer-wrapper">
+        <iframe
+          [src]="trailerUrl"
+          title="YouTube video player"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMMENTS SECTION -->
+  <div class="comments-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fas fa-comments"></i> BÌNH LUẬN & ĐÁNH GIÁ
+        </h2>
+      </div>
+
+      <!-- Comment Form -->
+      <div class="comment-form-card">
+        <form (submit)="submitComment($event)">
+          <div class="form-group">
+            <label>Tên của bạn</label>
+            <input
+              type="text"
+              [value]="
+                accountUsername != null ? accountUsername : 'Tài khoản ẩn danh'
+              "
+              readonly
+            />
+          </div>
+          <div class="form-group">
+            <label>Bình luận</label>
+            <textarea
+              id="userComment"
+              rows="4"
+              placeholder="Viết bình luận của bạn..."
+            ></textarea>
+          </div>
+          <div class="form-group">
+            <label>Đánh giá</label>
+            <div class="star-rating">
+              <input type="radio" id="star5" name="rating" value="5" /><label
+                for="star5"
+                ><i class="fas fa-star"></i
+              ></label>
+              <input type="radio" id="star4" name="rating" value="4" /><label
+                for="star4"
+                ><i class="fas fa-star"></i
+              ></label>
+              <input type="radio" id="star3" name="rating" value="3" /><label
+                for="star3"
+                ><i class="fas fa-star"></i
+              ></label>
+              <input type="radio" id="star2" name="rating" value="2" /><label
+                for="star2"
+                ><i class="fas fa-star"></i
+              ></label>
+              <input type="radio" id="star1" name="rating" value="1" /><label
+                for="star1"
+                ><i class="fas fa-star"></i
+              ></label>
+            </div>
+          </div>
+          <button type="submit" class="btn-submit">
+            <i class="fas fa-paper-plane"></i> Gửi bình luận
+          </button>
+        </form>
+      </div>
+
+      <!-- Comments List -->
+      <div class="comments-list">
+        <div class="comment-item" *ngFor="let comment of listComment">
+          <div class="comment-avatar">
+            <i class="fas fa-user-circle"></i>
+          </div>
+          <div class="comment-content">
+            <div class="comment-header">
+              <strong class="comment-author">{{ comment.accountId }}</strong>
+              <div class="comment-stars">
+                <i
+                  class="fas fa-star"
+                  *ngFor="let star of starsArray; let i = index"
+                  [class.filled]="i < comment.rate"
+                ></i>
+              </div>
+            </div>
+            <p class="comment-text">{{ comment.comment }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<p-toast></p-toast>

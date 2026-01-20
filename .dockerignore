@@ -1,0 +1,66 @@
+# Git
+.git
+.gitignore
+
+# Node modules - sẽ được cài trong Docker
+node_modules
+**/node_modules
+cinema_user/cinema_user/node_modules
+cinema_admin/node_modules
+
+# Angular cache - rất lớn, không cần
+.angular
+**/.angular
+cinema_user/cinema_user/.angular
+cinema_admin/.angular
+
+# Build outputs
+**/dist
+**/build
+**/coverage
+
+# .NET build
+**/bin
+**/obj
+**/.vs
+
+# IDE
+**/.idea
+**/.vscode
+*.swp
+*.swo
+
+# Logs
+npm-debug.log
+yarn-error.log
+*.log
+
+# Test files
+**/*.spec.ts
+**/e2e
+
+# Documentation
+*.md
+!README.md
+
+# Các file backup/temp
+*.sql
+*.bak
+*.tmp
+*.temp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Scripts không cần trong Docker
+scripts/
+
+# Source maps
+**/*.map
+
+# Package lock không cần (dùng npm ci với package-lock.json)
+# Nhưng cần giữ package-lock.json
+
+# Zip files
+**/*.zip

@@ -1,0 +1,29 @@
+<div class="content-wrapper">
+  <div class="container-xxl flex-grow-1 container-p-y">
+    <h4 class="fw-bold py-3 mb-4">Thêm rạp phim</h4>
+    <div class="card">
+      <div class="card-body">
+        <form [formGroup]="addCinemaForm" (ngSubmit)="submit()">
+          <div class="mb-3">
+            <label class="form-label">Tên rạp</label>
+            <input type="text" class="form-control" formControlName="name" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Thành phố</label>
+            <input type="text" class="form-control" formControlName="city" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Quận/Huyện</label>
+            <input type="text" class="form-control" formControlName="district" />
+          </div>
+          <div class="form-check form-switch mb-3">
+            <input class="form-check-input" type="checkbox" formControlName="status" id="statusSwitch">
+            <label class="form-check-label" for="statusSwitch">Hoạt động</label>
+          </div>
+          <button type="submit" class="btn btn-primary">Thêm rạp</button>
+          <a class="btn btn-outline-secondary ms-2" [routerLink]="['/admin/cinema']">Hủy</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

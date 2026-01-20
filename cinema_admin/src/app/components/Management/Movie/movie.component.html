@@ -1,0 +1,211 @@
+<div class="content-wrapper">
+  <!-- Content -->
+
+  <div class="container-xxl grow container-p-y">
+    <div class="page-header mb-4">
+      <h4 class="fw-bold">
+        <span class="text-muted fw-light">Quản Lí /</span> Danh sách phim
+      </h4>
+      <a [routerLink]="['/admin/add-movie']" class="btn btn-primary">
+        <i class="bx bx-plus me-1"></i>Thêm phim
+      </a>
+    </div>
+
+    <!-- Movies Grid -->
+    <div class="movie-grid">
+      <ng-container *ngFor="let movie of paginatedMovies">
+        <div class="movie-card">
+          <!-- Movie Poster -->
+          <div class="movie-poster-wrapper">
+            <img
+              class="movie-poster"
+              [src]="movie.photo"
+              [alt]="'Poster phim ' + movie.title"
+              title="Poster phim"
+              [attr.title]="movie.title || 'Poster phim'"
+            />
+            <div class="movie-overlay">
+              <button
+                class="btn btn-light btn-icon rounded-circle action-btn"
+                (click)="confirmDelete(movie.id)"
+                title="Xóa phim"
+                [attr.aria-label]="'Xóa phim ' + movie.title"
+              >
+                <i class="bx bx-trash"></i>
+              </button>
+              <button
+                class="btn btn-light btn-icon rounded-circle action-btn"
+                (click)="confirmUpdate(movie.id)"
+                title="Chỉnh sửa phim"
+                [attr.aria-label]="'Chỉnh sửa phim ' + movie.title"
+              >
+                <i class="bx bx-edit"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Movie Info -->
+          <div class="movie-info">
+            <h5 class="movie-title">{{ movie.title }}</h5>
+            <p class="movie-genre">
+              <i class="bx bx-category me-1"></i>{{ movie.genre }}
+            </p>
+            <p class="movie-duration">
+              <i class="bx bx-time me-1"></i>{{ movie.duration }} phút
+            </p>
+            <p class="movie-actors">
+              <i class="bx bx-user me-1"></i>{{ movie.actor }}
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="movie-actions">
+              <button
+                type="button"
+                class="btn btn-outline-primary btn-sm"
+                data-bs-toggle="modal"
+                data-bs-target="#youTubeModal"
+                (click)="setVideo(movie.trailer)"
+              >
+                <i class="bx bx-play-circle me-1"></i>Trailer
+              </button>
+              <button
+                class="btn btn-outline-primary btn-sm"
+                (click)="loadRating(movie.id)"
+                type="button"
+                data-bs-toggle="offcanvas"
+                data-bs-target="#offcanvasBottom"
+                aria-controls="offcanvasBottom"
+              >
+                <i class="bx bx-star me-1"></i>Đánh giá
+              </button>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+
+    <!-- Pagination -->
+    <nav aria-label="Page navigation" class="mt-4">
+      <ul class="pagination justify-content-center">
+        <li class="page-item" [class.disabled]="currentPage === 1">
+          <a
+            class="page-link"
+            (click)="changePage(currentPage - 1)"
+            aria-label="Previous"
+            role="button"
+          >
+            <i class="bx bx-chevron-left"></i>
+          </a>
+        </li>
+        <li
+          class="page-item"
+          *ngFor="let page of [].constructor(totalPages); let i = index"
+          [class.active]="currentPage === i + 1"
+        >
+          <a class="page-link" (click)="changePage(i + 1)" role="button">{{
+            i + 1
+          }}</a>
+        </li>
+        <li class="page-item" [class.disabled]="currentPage === totalPages">
+          <a
+            class="page-link"
+            (click)="changePage(currentPage + 1)"
+            aria-label="Next"
+            role="button"
+          >
+            <i class="bx bx-chevron-right"></i>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Trailer Modal -->
+    <div
+      class="modal fade"
+      id="youTubeModal"
+      tabindex="-1"
+      aria-labelledby="youTubeModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="youTubeModalLabel">
+              <i class="bx bx-play-circle me-2"></i>Video Trailer
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body p-0">
+            <div class="ratio ratio-16x9">
+              <iframe
+                [src]="videoUrl"
+                allowfullscreen
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rating Offcanvas -->
+    <div
+      class="offcanvas offcanvas-end offcanvas-rating"
+      tabindex="-1"
+      id="offcanvasBottom"
+      aria-labelledby="offcanvasBottomLabel"
+    >
+      <div class="offcanvas-header">
+        <h5 id="offcanvasBottomLabel" class="offcanvas-title">
+          <i class="bx bx-star me-2"></i>Đánh giá về phim
+        </h5>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="offcanvas"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="offcanvas-body">
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Tài Khoản</th>
+                <th>Nội dung</th>
+                <th>Đánh giá</th>
+              </tr>
+            </thead>
+            <tbody>
+              <ng-container *ngFor="let rating of ratings">
+                <tr>
+                  <td>{{ rating.id }}</td>
+                  <td>{{ rating.accountId }}</td>
+                  <td>{{ rating.comment }}</td>
+                  <td>
+                    <p-rating
+                      [(ngModel)]="rating.rate"
+                      [readonly]="true"
+                      [cancel]="false"
+                    ></p-rating>
+                  </td>
+                </tr>
+              </ng-container>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-backdrop fade"></div>
+</div>
+
+<p-toast></p-toast>
+<p-confirmDialog key="confirmDialog"></p-confirmDialog>

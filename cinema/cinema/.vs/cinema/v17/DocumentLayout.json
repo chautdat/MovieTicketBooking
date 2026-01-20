@@ -1,0 +1,413 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|c:\\users\\chaut\\onedrive\\desktop\\cinema\\cinema\\cinema\\controllers\\moviecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|solutionrelative:cinema\\controllers\\moviecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|c:\\users\\chaut\\onedrive\\desktop\\cinema\\cinema\\cinema\\models\\createmoviedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|solutionrelative:cinema\\models\\createmoviedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|c:\\users\\chaut\\onedrive\\desktop\\cinema\\cinema\\cinema\\controllers\\ratingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|solutionrelative:cinema\\controllers\\ratingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|c:\\users\\chaut\\onedrive\\desktop\\cinema\\cinema\\cinema\\controllers\\combocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|solutionrelative:cinema\\controllers\\combocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|c:\\users\\chaut\\onedrive\\desktop\\cinema\\cinema\\cinema\\services\\movieserviceimpl.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|solutionrelative:cinema\\services\\movieserviceimpl.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|c:\\users\\chaut\\onedrive\\desktop\\cinema\\cinema\\cinema\\services\\movieservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|solutionrelative:cinema\\services\\movieservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|c:\\users\\chaut\\onedrive\\desktop\\cinema\\cinema\\cinema\\services\\followservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|solutionrelative:cinema\\services\\followservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|c:\\users\\chaut\\onedrive\\desktop\\cinema\\cinema\\cinema\\models\\movie.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|solutionrelative:cinema\\models\\movie.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|c:\\users\\chaut\\onedrive\\desktop\\cinema\\cinema\\cinema\\models\\room.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|solutionrelative:cinema\\models\\room.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|c:\\users\\chaut\\onedrive\\desktop\\cinema\\cinema\\cinema\\models\\seat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|solutionrelative:cinema\\models\\seat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|c:\\users\\chaut\\onedrive\\desktop\\cinema\\cinema\\cinema\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|solutionrelative:cinema\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|c:\\users\\chaut\\onedrive\\desktop\\cinema\\cinema\\cinema\\controllers\\showtimecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|solutionrelative:cinema\\controllers\\showtimecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|c:\\users\\chaut\\onedrive\\desktop\\cinema\\cinema\\cinema\\services\\accountserviceimpl.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|solutionrelative:cinema\\services\\accountserviceimpl.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|c:\\users\\chaut\\onedrive\\desktop\\cinema\\cinema\\cinema\\controllers\\bookingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|solutionrelative:cinema\\controllers\\bookingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|c:\\users\\chaut\\onedrive\\desktop\\cinema\\cinema\\cinema\\models\\accountlogindto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|solutionrelative:cinema\\models\\accountlogindto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|c:\\users\\chaut\\onedrive\\desktop\\cinema\\cinema\\cinema\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|solutionrelative:cinema\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|c:\\users\\chaut\\onedrive\\desktop\\cinema\\cinema\\cinema\\services\\accountservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|solutionrelative:cinema\\services\\accountservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|c:\\users\\chaut\\onedrive\\desktop\\cinema\\cinema\\cinema\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|solutionrelative:cinema\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|c:\\users\\chaut\\onedrive\\desktop\\cinema\\cinema\\cinema\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|solutionrelative:cinema\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|c:\\users\\chaut\\onedrive\\desktop\\cinema\\cinema\\cinema\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|solutionrelative:cinema\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|c:\\users\\chaut\\onedrive\\desktop\\cinema\\cinema\\cinema\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|solutionrelative:cinema\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|c:\\users\\chaut\\onedrive\\desktop\\cinema\\cinema\\cinema\\models\\account.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C900D5E4-F7B1-4674-92B0-E5A8ED46EF39}|cinema\\cinema.csproj|solutionrelative:cinema\\models\\account.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 13,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{e5c86464-96be-4d7c-9a8b-abcb3bbf5f92}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{6d4078d1-5951-4ed1-ac0e-0a8099c1cce5}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CreateMovieDto.cs",
+              "DocumentMoniker": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Models\\CreateMovieDto.cs",
+              "RelativeDocumentMoniker": "cinema\\Models\\CreateMovieDto.cs",
+              "ToolTip": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Models\\CreateMovieDto.cs",
+              "RelativeToolTip": "cinema\\Models\\CreateMovieDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-11T10:48:10.565Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ComboController.cs",
+              "DocumentMoniker": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Controllers\\ComboController.cs",
+              "RelativeDocumentMoniker": "cinema\\Controllers\\ComboController.cs",
+              "ToolTip": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Controllers\\ComboController.cs",
+              "RelativeToolTip": "cinema\\Controllers\\ComboController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-11T10:38:51.586Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "RatingController.cs",
+              "DocumentMoniker": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Controllers\\RatingController.cs",
+              "RelativeDocumentMoniker": "cinema\\Controllers\\RatingController.cs",
+              "ToolTip": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Controllers\\RatingController.cs",
+              "RelativeToolTip": "cinema\\Controllers\\RatingController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-11T10:38:50.249Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "FollowService.cs",
+              "DocumentMoniker": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Services\\FollowService.cs",
+              "RelativeDocumentMoniker": "cinema\\Services\\FollowService.cs",
+              "ToolTip": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Services\\FollowService.cs",
+              "RelativeToolTip": "cinema\\Services\\FollowService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-11T10:23:16.916Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Room.cs",
+              "DocumentMoniker": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Models\\Room.cs",
+              "RelativeDocumentMoniker": "cinema\\Models\\Room.cs",
+              "ToolTip": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Models\\Room.cs",
+              "RelativeToolTip": "cinema\\Models\\Room.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-11T10:23:11.863Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "MovieService.cs",
+              "DocumentMoniker": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Services\\MovieService.cs",
+              "RelativeDocumentMoniker": "cinema\\Services\\MovieService.cs",
+              "ToolTip": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Services\\MovieService.cs",
+              "RelativeToolTip": "cinema\\Services\\MovieService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-11T10:22:34.022Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "MovieServiceImpl.cs",
+              "DocumentMoniker": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Services\\MovieServiceImpl.cs",
+              "RelativeDocumentMoniker": "cinema\\Services\\MovieServiceImpl.cs",
+              "ToolTip": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Services\\MovieServiceImpl.cs",
+              "RelativeToolTip": "cinema\\Services\\MovieServiceImpl.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-11T10:22:33.558Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Seat.cs",
+              "DocumentMoniker": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Models\\Seat.cs",
+              "RelativeDocumentMoniker": "cinema\\Models\\Seat.cs",
+              "ToolTip": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Models\\Seat.cs",
+              "RelativeToolTip": "cinema\\Models\\Seat.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-11T10:19:08.614Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "MovieController.cs",
+              "DocumentMoniker": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Controllers\\MovieController.cs",
+              "RelativeDocumentMoniker": "cinema\\Controllers\\MovieController.cs",
+              "ToolTip": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Controllers\\MovieController.cs",
+              "RelativeToolTip": "cinema\\Controllers\\MovieController.cs",
+              "ViewState": "AgIAAFcAAAAAAAAAAAAAAIkAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-11T10:07:31.263Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Movie.cs",
+              "DocumentMoniker": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Models\\Movie.cs",
+              "RelativeDocumentMoniker": "cinema\\Models\\Movie.cs",
+              "ToolTip": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Models\\Movie.cs",
+              "RelativeToolTip": "cinema\\Models\\Movie.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-11T10:06:11.21Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "BookingController.cs",
+              "DocumentMoniker": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Controllers\\BookingController.cs",
+              "RelativeDocumentMoniker": "cinema\\Controllers\\BookingController.cs",
+              "ToolTip": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Controllers\\BookingController.cs",
+              "RelativeToolTip": "cinema\\Controllers\\BookingController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-11T05:54:54.343Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "cinema\\Controllers\\AuthController.cs",
+              "ToolTip": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "cinema\\Controllers\\AuthController.cs",
+              "ViewState": "AgIAACQAAAAAAAAAAAAYwDcAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-11T05:53:27.616Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "AccountLoginDto.cs",
+              "DocumentMoniker": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Models\\AccountLoginDto.cs",
+              "RelativeDocumentMoniker": "cinema\\Models\\AccountLoginDto.cs",
+              "ToolTip": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Models\\AccountLoginDto.cs",
+              "RelativeToolTip": "cinema\\Models\\AccountLoginDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-11T05:53:04.907Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "cinema\\Properties\\launchSettings.json",
+              "ToolTip": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Properties\\launchSettings.json",
+              "RelativeToolTip": "cinema\\Properties\\launchSettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-06-11T05:35:38.144Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Program.cs",
+              "RelativeDocumentMoniker": "cinema\\Program.cs",
+              "ToolTip": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Program.cs",
+              "RelativeToolTip": "cinema\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-11T05:35:19.278Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "AccountServiceImpl.cs",
+              "DocumentMoniker": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Services\\AccountServiceImpl.cs",
+              "RelativeDocumentMoniker": "cinema\\Services\\AccountServiceImpl.cs",
+              "ToolTip": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Services\\AccountServiceImpl.cs",
+              "RelativeToolTip": "cinema\\Services\\AccountServiceImpl.cs",
+              "ViewState": "AgIAADwAAAAAAAAAAAAowE0AAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-11T05:21:34.79Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "AccountService.cs",
+              "DocumentMoniker": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Services\\AccountService.cs",
+              "RelativeDocumentMoniker": "cinema\\Services\\AccountService.cs",
+              "ToolTip": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Services\\AccountService.cs",
+              "RelativeToolTip": "cinema\\Services\\AccountService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-11T05:21:31.141Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Account.cs",
+              "DocumentMoniker": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Models\\Account.cs",
+              "RelativeDocumentMoniker": "cinema\\Models\\Account.cs",
+              "ToolTip": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Models\\Account.cs",
+              "RelativeToolTip": "cinema\\Models\\Account.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-11T05:21:16.755Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "cinema\\Controllers\\AccountController.cs",
+              "ToolTip": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "cinema\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAABLAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-11T05:10:57.203Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "ShowTimeController.cs",
+              "DocumentMoniker": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Controllers\\ShowTimeController.cs",
+              "RelativeDocumentMoniker": "cinema\\Controllers\\ShowTimeController.cs",
+              "ToolTip": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\Controllers\\ShowTimeController.cs",
+              "RelativeToolTip": "cinema\\Controllers\\ShowTimeController.cs",
+              "ViewState": "AgIAACIAAAAAAAAAAAAtwDYAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-11T07:59:12.396Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "cinema\\appsettings.Development.json",
+              "ToolTip": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\appsettings.Development.json",
+              "RelativeToolTip": "cinema\\appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-06-11T05:35:44.123Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\appsettings.json",
+              "RelativeDocumentMoniker": "cinema\\appsettings.json",
+              "ToolTip": "C:\\Users\\chaut\\OneDrive\\Desktop\\cinema\\cinema\\cinema\\appsettings.json",
+              "RelativeToolTip": "cinema\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-06-11T05:35:45.877Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

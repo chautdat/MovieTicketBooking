@@ -1,0 +1,176 @@
+<div class="content-wrapper">
+  <div class="container-xxl grow container-p-y">
+    <div class="row">
+      <div class="col-xl">
+        <div class="card mb-4">
+          <div
+            class="card-header d-flex justify-content-between align-items-center"
+          >
+            <h5 class="mb-0">Thêm Suất Chiếu</h5>
+          </div>
+          <div class="card-body">
+            <form [formGroup]="addShowtimeForm" (ngSubmit)="add()">
+              <!-- Ngày giờ chiếu -->
+              <div class="mb-3">
+                <label class="form-label"
+                  >Ngày giờ chiếu <span class="text-danger">*</span></label
+                >
+                <p-calendar
+                  formControlName="showDate"
+                  [showTime]="true"
+                  [showSeconds]="true"
+                  dateFormat="dd/mm/yy"
+                  hourFormat="24"
+                  [stepMinute]="15"
+                  placeholder="Chọn ngày giờ chiếu"
+                  [style]="{ width: '100%' }"
+                >
+                </p-calendar>
+                <small
+                  class="text-danger"
+                  *ngIf="
+                    addShowtimeForm.get('showDate')?.invalid &&
+                    addShowtimeForm.get('showDate')?.touched
+                  "
+                >
+                  Vui lòng chọn ngày giờ chiếu
+                </small>
+              </div>
+
+              <!-- Chọn rạp -->
+              <div class="mb-3">
+                <label class="form-label" for="cinemaSelect"
+                  >Chọn rạp <span class="text-danger">*</span></label
+                >
+                <select
+                  id="cinemaSelect"
+                  class="form-select"
+                  formControlName="cinemaId"
+                  title="Chọn rạp chiếu"
+                >
+                  <option value="0">-- Chọn rạp --</option>
+                  <option *ngFor="let cinema of cinemas" [value]="cinema.id">
+                    {{ cinema.name }}
+                  </option>
+                </select>
+                <small
+                  class="text-danger"
+                  *ngIf="
+                    addShowtimeForm.get('cinemaId')?.invalid &&
+                    addShowtimeForm.get('cinemaId')?.touched
+                  "
+                >
+                  Vui lòng chọn rạp
+                </small>
+              </div>
+
+              <!-- Chọn phòng -->
+              <div class="mb-3">
+                <label class="form-label" for="roomSelect"
+                  >Chọn phòng <span class="text-danger">*</span></label
+                >
+                <select
+                  id="roomSelect"
+                  class="form-select"
+                  formControlName="roomId"
+                  [disabled]="!rooms || rooms.length === 0"
+                  title="Chọn phòng chiếu"
+                >
+                  <option value="0">-- Chọn phòng --</option>
+                  <option *ngFor="let room of rooms" [value]="room.id">
+                    {{ room.name }}
+                  </option>
+                </select>
+                <small class="text-muted" *ngIf="!rooms || rooms.length === 0">
+                  Vui lòng chọn rạp trước
+                </small>
+                <small
+                  class="text-danger"
+                  *ngIf="
+                    addShowtimeForm.get('roomId')?.invalid &&
+                    addShowtimeForm.get('roomId')?.touched
+                  "
+                >
+                  Vui lòng chọn phòng
+                </small>
+              </div>
+
+              <!-- Chọn phim -->
+              <div class="mb-3">
+                <label class="form-label" for="movieSelect"
+                  >Chọn phim <span class="text-danger">*</span></label
+                >
+                <select
+                  id="movieSelect"
+                  class="form-select"
+                  formControlName="movieId"
+                  title="Chọn phim chiếu"
+                >
+                  <option value="0">-- Chọn phim --</option>
+                  <option *ngFor="let movie of movies" [value]="movie.id">
+                    {{ movie.title }}
+                  </option>
+                </select>
+                <small
+                  class="text-danger"
+                  *ngIf="
+                    addShowtimeForm.get('movieId')?.invalid &&
+                    addShowtimeForm.get('movieId')?.touched
+                  "
+                >
+                  Vui lòng chọn phim
+                </small>
+              </div>
+
+              <!-- Chọn loại phụ đề -->
+              <div class="mb-3">
+                <label class="form-label" for="subSelect"
+                  >Chọn loại phụ đề <span class="text-danger">*</span></label
+                >
+                <select
+                  id="subSelect"
+                  class="form-select"
+                  formControlName="subId"
+                  title="Chọn loại phụ đề"
+                >
+                  <option value="0">-- Chọn loại phụ đề --</option>
+                  <option *ngFor="let sub of subs" [value]="sub.id">
+                    {{ sub.name }}
+                  </option>
+                </select>
+                <small
+                  class="text-danger"
+                  *ngIf="
+                    addShowtimeForm.get('subId')?.invalid &&
+                    addShowtimeForm.get('subId')?.touched
+                  "
+                >
+                  Vui lòng chọn loại phụ đề
+                </small>
+              </div>
+
+              <!-- Buttons -->
+              <div class="d-flex gap-2">
+                <button
+                  type="submit"
+                  class="btn btn-primary"
+                  [disabled]="!addShowtimeForm.valid"
+                >
+                  <i class="bx bx-plus"></i> Thêm suất chiếu
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  routerLink="/admin/showtime"
+                >
+                  <i class="bx bx-x"></i> Hủy
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p-toast></p-toast>
+</div>

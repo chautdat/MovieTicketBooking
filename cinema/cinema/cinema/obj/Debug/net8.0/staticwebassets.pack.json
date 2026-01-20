@@ -1,0 +1,61 @@
+{
+  "Files": [
+    {
+      "Id": "/Users/chautandat/DoAn/book-ticket-cinema-main/book-ticket-cinema-main/book-ticket-cinema-main/cinema/cinema/cinema/wwwroot/images/0cffd5a42e4f492eb6d5a219a91d059d.webp",
+      "PackagePath": "staticwebassets/images/0cffd5a42e4f492eb6d5a219a91d059d.webp"
+    },
+    {
+      "Id": "/Users/chautandat/DoAn/book-ticket-cinema-main/book-ticket-cinema-main/book-ticket-cinema-main/cinema/cinema/cinema/wwwroot/images/370e51830d334325b928339ac52b5a96.webp",
+      "PackagePath": "staticwebassets/images/370e51830d334325b928339ac52b5a96.webp"
+    },
+    {
+      "Id": "/Users/chautandat/DoAn/book-ticket-cinema-main/book-ticket-cinema-main/book-ticket-cinema-main/cinema/cinema/cinema/wwwroot/images/4f95ff4883f2433aa4e0250e59d2b5d1.jpg",
+      "PackagePath": "staticwebassets/images/4f95ff4883f2433aa4e0250e59d2b5d1.jpg"
+    },
+    {
+      "Id": "/Users/chautandat/DoAn/book-ticket-cinema-main/book-ticket-cinema-main/book-ticket-cinema-main/cinema/cinema/cinema/wwwroot/images/544a2b6902514abd91df1a25d7556666.webp",
+      "PackagePath": "staticwebassets/images/544a2b6902514abd91df1a25d7556666.webp"
+    },
+    {
+      "Id": "/Users/chautandat/DoAn/book-ticket-cinema-main/book-ticket-cinema-main/book-ticket-cinema-main/cinema/cinema/cinema/wwwroot/images/83ee7122702845ba895066991f67c585.webp",
+      "PackagePath": "staticwebassets/images/83ee7122702845ba895066991f67c585.webp"
+    },
+    {
+      "Id": "/Users/chautandat/DoAn/book-ticket-cinema-main/book-ticket-cinema-main/book-ticket-cinema-main/cinema/cinema/cinema/wwwroot/images/856df676896342938dd7c633b72e1a04.webp",
+      "PackagePath": "staticwebassets/images/856df676896342938dd7c633b72e1a04.webp"
+    },
+    {
+      "Id": "/Users/chautandat/DoAn/book-ticket-cinema-main/book-ticket-cinema-main/book-ticket-cinema-main/cinema/cinema/cinema/wwwroot/images/88bec5f141554aaab7e52a0e3367e22a.webp",
+      "PackagePath": "staticwebassets/images/88bec5f141554aaab7e52a0e3367e22a.webp"
+    },
+    {
+      "Id": "/Users/chautandat/DoAn/book-ticket-cinema-main/book-ticket-cinema-main/book-ticket-cinema-main/cinema/cinema/cinema/wwwroot/images/a8fa2cc5a9944efe8f5ae5d3ddf4ef64.webp",
+      "PackagePath": "staticwebassets/images/a8fa2cc5a9944efe8f5ae5d3ddf4ef64.webp"
+    },
+    {
+      "Id": "/Users/chautandat/DoAn/book-ticket-cinema-main/book-ticket-cinema-main/book-ticket-cinema-main/cinema/cinema/cinema/wwwroot/images/e773e70355bf43cf8ffd494123a9a99a.webp",
+      "PackagePath": "staticwebassets/images/e773e70355bf43cf8ffd494123a9a99a.webp"
+    },
+    {
+      "Id": "/Users/chautandat/DoAn/book-ticket-cinema-main/book-ticket-cinema-main/book-ticket-cinema-main/cinema/cinema/cinema/wwwroot/images/ee60055bfcc546288ec38dda7de550fb.webp",
+      "PackagePath": "staticwebassets/images/ee60055bfcc546288ec38dda7de550fb.webp"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.build.cinema.props",
+      "PackagePath": "build\\cinema.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.buildMultiTargeting.cinema.props",
+      "PackagePath": "buildMultiTargeting\\cinema.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.buildTransitive.cinema.props",
+      "PackagePath": "buildTransitive\\cinema.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.cinema.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

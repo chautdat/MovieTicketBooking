@@ -1,0 +1,45 @@
+<div class="verify-container">
+  <div class="verify-card">
+    <!-- Loading State -->
+    <div *ngIf="verifying" class="verify-loading">
+      <i class="bx bx-loader-alt bx-spin"></i>
+      <h2>Đang xác thực email...</h2>
+      <p>Vui lòng chờ trong giây lát</p>
+    </div>
+
+    <!-- Success State -->
+    <div *ngIf="!verifying && success" class="verify-success">
+      <div class="icon-circle success">
+        <i class="bx bx-check"></i>
+      </div>
+      <h2>Xác thực thành công!</h2>
+      <p>{{ message }}</p>
+      <p class="redirect-info">
+        Bạn sẽ được chuyển đến trang đăng nhập sau 3 giây...
+      </p>
+      <button class="btn-primary" (click)="router.navigate(['/login'])">
+        <i class="bx bx-log-in"></i>
+        Đăng nhập ngay
+      </button>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="!verifying && !success" class="verify-error">
+      <div class="icon-circle error">
+        <i class="bx bx-x"></i>
+      </div>
+      <h2>Xác thực thất bại</h2>
+      <p>{{ message }}</p>
+      <div class="error-actions">
+        <button class="btn-secondary" (click)="router.navigate(['/login'])">
+          <i class="bx bx-log-in"></i>
+          Về trang đăng nhập
+        </button>
+        <button class="btn-primary" (click)="router.navigate(['/home'])">
+          <i class="bx bx-home"></i>
+          Về trang chủ
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
