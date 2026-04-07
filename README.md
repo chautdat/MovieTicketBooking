@@ -1,373 +1,479 @@
-# 🎬 CGV Cinema - Hệ Thống Đặt Vé Xem Phim
+# 🎬 CGV Cinema - Movie Ticket Booking System
 
-## 📋 Mô Tả Dự Án
+<p align="center">
+  <img src="cinema_user/cinema_user/src/assets/css/assetsCinema/images/logo.png" alt="CGV Cinema Logo" width="120"/>
+</p>
 
-Hệ thống đặt vé xem phim trực tuyến với các tính năng:
+<p align="center">
+  <strong>A full-stack movie ticket booking platform with realtime seat reservation, online payment, and admin management</strong>
+</p>
 
-- Xem danh sách phim đang chiếu
-- Đặt vé xem phim online
-- Chọn ghế realtime (ghế đang được người khác chọn sẽ hiển thị khác màu)
-- Thanh toán qua ZaloPay hoặc tiền mặt
-- Quản lý rạp, phòng chiếu, suất chiếu (Admin)
+<p align="center">
+  <img src="https://img.shields.io/badge/.NET%208-512BD4?style=flat&logo=dotnet&logoColor=white" alt=".NET 8"/>
+  <img src="https://img.shields.io/badge/Angular%2016-DD0031?style=flat&logo=angular&logoColor=white" alt="Angular 16"/>
+  <img src="https://img.shields.io/badge/MySQL%208-4479A1?style=flat&logo=mysql&logoColor=white" alt="MySQL 8"/>
+  <img src="https://img.shields.io/badge/SignalR-Realtime-5E5E5E?style=flat" alt="SignalR"/>
+  <img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=flat&logo=docker&logoColor=white" alt="Docker"/>
+  <img src="https://img.shields.io/badge/Swagger-API-85EA2D?style=flat&logo=swagger&logoColor=black" alt="Swagger"/>
+</p>
 
-## 🛠️ Công Nghệ Sử Dụng
+---
 
-| Thành phần         | Công nghệ                          |
-| ------------------ | ---------------------------------- |
-| **Backend API**    | .NET Core 8, Entity Framework Core |
-| **Frontend User**  | Angular 15+                        |
-| **Frontend Admin** | Angular 15+                        |
-| **Database**       | MySQL 8.0                          |
-| **Realtime**       | SignalR                            |
-| **Container**      | Docker, Docker Compose             |
+## Table of Contents
 
-## 📁 Cấu Trúc Thư Mục
+- [Overview](#overview)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [System Architecture](#system-architecture)
+- [Quick Start](#quick-start)
+- [API Endpoints](#api-endpoints)
+- [Database Schema](#database-schema)
+- [Realtime Seat Reservation](#realtime-seat-reservation)
+- [Booking and Payment Flow](#booking-and-payment-flow)
+- [Deployment](#deployment)
+- [Security](#security)
+- [Testing](#testing)
+- [Project Structure](#project-structure)
+- [Contributing](#contributing)
+- [License](#license)
 
-```
-book-ticket-cinema/
-├── cinema/                    # Backend API (.NET Core)
-│   └── cinema/
-│       └── cinema/
-│           ├── Controllers/   # API Controllers
-│           ├── Models/        # Database Models
-│           ├── Services/      # Business Logic
-│           └── Helpers/       # Utilities (SignalR Hub, etc.)
-├── cinema_admin/              # Frontend Admin (Angular)
-│   └── src/
-│       └── app/
-├── cinema_user/               # Frontend User (Angular)
-│   └── cinema_user/
-│       └── src/
-│           └── app/
-├── docker/                    # Docker config files
-│   ├── cinema.sql            # Database schema & data
-│   └── migrations/           # SQL migrations
-├── docker-compose.yml        # Docker Compose config
-├── Dockerfile.api            # Dockerfile cho API
-├── Dockerfile.admin          # Dockerfile cho Admin
-└── Dockerfile.user           # Dockerfile cho User
+---
+
+## Overview
+
+CGV Cinema is a movie ticket booking system built around three deployable apps:
+
+- `cinema/cinema/cinema`: ASP.NET Core 8 backend API
+- `cinema_user/cinema_user`: Angular 16 customer web app
+- `cinema_admin`: Angular 16 admin dashboard
+
+The platform lets customers browse movies, select showtimes, reserve seats in realtime, pay with cash or ZaloPay, and receive QR-based tickets. Administrators manage movies, cinemas, rooms, seats, showtimes, combos, bookings, payments, ratings, accounts, and live chat.
+
+### Key Highlights
+
+| Feature | Description |
+| --- | --- |
+| Realtime seat lock | SignalR keeps seat state synced across browsers and expires holds automatically. |
+| Online payment | Cash checkout and ZaloPay sandbox flow are supported. |
+| QR ticketing | Every successful booking generates a ticket number and QR code. |
+| Admin operations | CRUD for catalog, bookings, accounts, ratings, and content. |
+| Multilingual UI | The user app supports Vietnamese and English through ngx-translate. |
+| Customer engagement | Chat, follow, rating, profile, and password recovery flows are included. |
+
+---
+
+## Features
+
+### Customer Features
+
+| Category | Features |
+| --- | --- |
+| Browse and discover | Home page, movie details, trailers, cinema list, gallery, news, feedback, food-drink, shopping, and entertainment pages. |
+| Booking flow | Choose a movie, select a cinema and showtime, reserve seats in realtime, and add combos. |
+| Account management | Register, log in, Google login, verify account, recover password, and manage profile data. |
+| Tickets and payments | Cash and ZaloPay checkout, payment return page, thank-you page, ticket history, QR ticket, email/SMS receipts. |
+| Social actions | Follow movies, rate movies, and chat with support/admin. |
+| Accessibility | Vietnamese/English language switching and a responsive Angular UI. |
+
+### Admin Features
+
+| Category | Features |
+| --- | --- |
+| Dashboard | Overview screens for bookings, ratings, and operational activity. |
+| Catalog management | Create and update movies, cinemas, rooms, seats, showtimes, subtitles, and combos. |
+| Operations | Review bookings, payments, accounts, chat, ratings, and seat availability. |
+| Content control | Upload movie posters, update trailers, and soft-disable records through status flags. |
+| Access control | Protected admin routes and an access-denied page for unauthorized users. |
+
+---
+
+## Tech Stack
+
+### Backend
+
+| Technology | Purpose |
+| --- | --- |
+| ASP.NET Core 8 | REST API and server-side application host |
+| Entity Framework Core + Pomelo MySQL | Database access and ORM |
+| JWT | Authentication and authorization |
+| SignalR | Realtime seat reservation updates |
+| WebSocket endpoint | Lightweight broadcast channel at `/ws` |
+| Swagger | API documentation |
+| BCrypt.Net | Password hashing |
+| Google.Apis.Auth | Google sign-in validation |
+| Twilio | SMS support |
+| Newtonsoft.Json | JSON serialization helpers |
+
+### Frontend - User App
+
+| Technology | Purpose |
+| --- | --- |
+| Angular 16 | Customer-facing web app |
+| PrimeNG | UI components |
+| ngx-translate | Vietnamese/English translation |
+| @microsoft/signalr | Realtime seat reservation client |
+| angularx-qrcode | QR ticket rendering |
+| ngx-bootstrap | Date picker and UI helpers |
+| RxJS | Reactive state and async flows |
+
+### Frontend - Admin App
+
+| Technology | Purpose |
+| --- | --- |
+| Angular 16 | Admin dashboard |
+| PrimeNG | Admin UI components |
+| Route guards | Login protection and access control |
+
+### DevOps and Tooling
+
+| Technology | Purpose |
+| --- | --- |
+| Docker and Docker Compose | Local multi-service deployment |
+| Nginx | Static hosting for Angular apps |
+| SQL seed files | Database bootstrap and demo data |
+| `scripts/import-movies.js` | Optional movie import utility backed by `mysql2` |
+
+---
+
+## System Architecture
+
+```text
+┌──────────────────────┐      ┌──────────────────────┐
+│ Angular User App     │      │ Angular Admin App    │
+│ localhost:4200       │      │ localhost:4201       │
+└──────────┬───────────┘      └──────────┬───────────┘
+           │ HTTP / SignalR               │
+           └──────────────┬───────────────┘
+                          ▼
+┌───────────────────────────────────────────────────────────┐
+│ ASP.NET Core 8 API                                         │
+│ - REST endpoints                                           │
+│ - JWT authentication                                       │
+│ - SignalR hub at /seatHub                                 │
+│ - Raw WebSocket endpoint at /ws                            │
+│ - ZaloPay create/callback flow                              │
+│ - Expired reservation cleanup service                       │
+└───────────────┬──────────────────────┬────────────────────┘
+                │                      │
+                ▼                      ▼
+        ┌──────────────┐       ┌────────────────────┐
+        │ MySQL 8      │       │ Email / SMS / QR   │
+        │ cinema DB    │       │ notifications      │
+        └──────────────┘       └────────────────────┘
 ```
 
 ---
 
-## 🐳 CÁCH CHẠY VỚI DOCKER (Khuyến nghị)
+## Quick Start
 
-### Yêu Cầu
+### Prerequisites
 
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) đã được cài đặt
+- Docker Desktop
+- 4 GB RAM or more
+- Ports `4200`, `4201`, `5113`, and `3307`
 
-### Bước 1: Clone project
-
-```bash
-git clone <repository-url>
-cd book-ticket-cinema-main
-```
-
-### Bước 2: Build và chạy tất cả services
+### Option 1: Docker Setup (Recommended)
 
 ```bash
-# Build tất cả containers
-docker-compose build
-
-# Khởi động tất cả services
-docker-compose up -d
-```
-
-### Bước 3: Import database (chỉ cần làm lần đầu)
-
-```bash
-# Đợi MySQL khởi động xong (khoảng 10-15 giây)
-# Sau đó import schema và dữ liệu
-docker exec -i book-ticket-cinema-main-db-1 mysql -u root -pcinema123 cinema < docker/cinema.sql
-
-# Tạo bảng seat_reservation cho tính năng giữ ghế realtime
-docker exec book-ticket-cinema-main-db-1 mysql -u root -pcinema123 cinema -e "
-CREATE TABLE IF NOT EXISTS seat_reservation (
-  id int(11) NOT NULL AUTO_INCREMENT,
-  seat_name varchar(20) NOT NULL,
-  showtime_id int(11) NOT NULL,
-  session_id varchar(100) NOT NULL,
-  reserved_at datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  expires_at datetime NOT NULL,
-  PRIMARY KEY (id),
-  UNIQUE KEY unique_seat_showtime (seat_name, showtime_id),
-  KEY idx_showtime (showtime_id),
-  KEY idx_session (session_id),
-  KEY idx_expires (expires_at)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-"
-```
-
-### Bước 4: Truy cập ứng dụng
-
-| Service           | URL                           | Mô tả                       |
-| ----------------- | ----------------------------- | --------------------------- |
-| **User Website**  | http://localhost:4200         | Trang đặt vé cho khách hàng |
-| **Admin Website** | http://localhost:4201         | Trang quản trị              |
-| **API Swagger**   | http://localhost:5113/swagger | API Documentation           |
-
-### Tài khoản đăng nhập mặc định
-
-**Admin:**
-
-- Email: `admin@gmail.com`
-- Password: `admin`
-
-**User:**
-
-- Email: `chautdat2024@gmail.com`
-- Password: `Tandat1109@`
-
----
-
-## 🔧 CÁC LỆNH DOCKER THƯỜNG DÙNG
-
-### Khởi động / Dừng services
-
-```bash
-# Khởi động tất cả
-docker-compose up -d
-
-# Dừng tất cả
-docker-compose down
-
-# Restart một service cụ thể
-docker-compose restart api
-docker-compose restart user
-docker-compose restart admin
-docker-compose restart db
-```
-
-### Build lại khi có thay đổi code
-
-```bash
-# Build lại tất cả
-docker-compose build
-
-# Build lại một service cụ thể
-docker-compose build api
-docker-compose build user
-docker-compose build admin
-
-# Build và chạy luôn
+git clone <your-repo-url>
+cd MovieTicketBooking
 docker-compose up -d --build
 ```
 
-### Xem logs
+The first run initializes MySQL from `docker/init.sql`.
+
+If you need a clean reset:
 
 ```bash
-# Xem logs tất cả services
-docker-compose logs -f
-
-# Xem logs một service cụ thể
-docker-compose logs -f api
-docker-compose logs -f user
-docker-compose logs -f db
-
-# Xem 50 dòng logs cuối
-docker logs book-ticket-cinema-main-api-1 --tail 50
-```
-
-### Kiểm tra trạng thái
-
-```bash
-# Xem các containers đang chạy
-docker-compose ps
-
-# Xem chi tiết một container
-docker inspect book-ticket-cinema-main-api-1
-```
-
-### Truy cập MySQL
-
-```bash
-# Vào MySQL shell
-docker exec -it book-ticket-cinema-main-db-1 mysql -u root -pcinema123 cinema
-
-# Chạy một câu SQL
-docker exec book-ticket-cinema-main-db-1 mysql -u root -pcinema123 -e "SHOW TABLES FROM cinema;"
-```
-
-### Xóa và tạo lại từ đầu
-
-```bash
-# Dừng và xóa containers + volumes (MẤT HẾT DỮ LIỆU)
 docker-compose down -v
-
-# Build và chạy lại
 docker-compose up -d --build
-
-# Import lại database
-docker exec -i book-ticket-cinema-main-db-1 mysql -u root -pcinema123 cinema < docker/cinema.sql
 ```
 
----
+If you want the larger legacy dataset, import `docker/cinema.sql` after the containers start.
 
-## 💻 CÁCH CHẠY KHÔNG DÙNG DOCKER (Development)
-
-### Yêu Cầu
-
-- [.NET SDK 8.0](https://dotnet.microsoft.com/download/dotnet/8.0)
-- [Node.js 18+](https://nodejs.org/)
-- [MySQL 8.0](https://dev.mysql.com/downloads/mysql/)
-- [Angular CLI](https://angular.io/cli): `npm install -g @angular/cli`
-
-### 1. Cài đặt Database
+### Option 2: Manual Development
 
 ```bash
-# Tạo database
-mysql -u root -p -e "CREATE DATABASE cinema;"
-
-# Import schema và dữ liệu
-mysql -u root -p cinema < docker/cinema.sql
-```
-
-### 2. Chạy Backend API
-
-```bash
+# Backend API
 cd cinema/cinema/cinema
-
-# Cập nhật connection string trong appsettings.json nếu cần
-# "DefaultConnection": "Server=localhost;Port=3306;Database=cinema;User=root;Password=YOUR_PASSWORD;"
-
-# Restore packages
 dotnet restore
-
-# Chạy API
 dotnet run
 
-# API sẽ chạy tại: http://localhost:5113
-```
-
-### 3. Chạy Frontend User
-
-```bash
+# User app
 cd cinema_user/cinema_user
-
-# Cài đặt dependencies
 npm install
-
-# Chạy development server
 npm start
-# hoặc
-ng serve
 
-# Website sẽ chạy tại: http://localhost:4200
-```
-
-### 4. Chạy Frontend Admin
-
-```bash
+# Admin app
 cd cinema_admin
-
-# Cài đặt dependencies
 npm install
-
-# Chạy development server
 npm start
-# hoặc
-ng serve --port 4201
+```
 
-# Website sẽ chạy tại: http://localhost:4201
+The Angular apps expect the API at `http://localhost:5113/api/`. If you change the backend port, update the base URL services in both Angular projects.
+
+### Access URLs
+
+| Service | URL | Notes |
+| --- | --- | --- |
+| User app | http://localhost:4200 | Customer-facing booking site |
+| Admin app | http://localhost:4201 | Administration dashboard |
+| API | http://localhost:5113 | ASP.NET Core backend |
+| Swagger | http://localhost:5113/swagger | API documentation |
+| MySQL | localhost:3307 | Docker host port for the database |
+
+### Default Login
+
+- Admin: `admin@gmail.com` / `Admin@123`
+- The clean Docker seed includes admin data and demo catalog records.
+- Additional legacy sample data is available in `docker/cinema.sql`.
+
+---
+
+## API Endpoints
+
+Swagger exposes the full contract, but these are the main groups used by the apps.
+
+### Authentication and Accounts
+
+| Method | Endpoints |
+| --- | --- |
+| `POST` | `/api/account/login`, `/api/account/register`, `/api/account/verify`, `/api/account/sendMail`, `/api/google/google-login`, `/api/google/google-register` |
+| `GET` | `/api/account/findAll`, `/api/account/findById/{id}`, `/api/account/findByEmail/{email}`, `/api/account/verify` |
+| `PUT` | `/api/account/update` |
+| `DELETE` | `/api/account/delete/{id}` |
+
+### Movies and Catalog
+
+| Method | Endpoints |
+| --- | --- |
+| `GET` | `/api/movie/findAll`, `/api/movie/findAllByStatus`, `/api/movie/findMovieById/{id}`, `/api/movie/findMovie` |
+| `POST` | `/api/movie/create` |
+| `PUT` | `/api/movie/edit` |
+| `DELETE` | `/api/movie/delete/{id}` |
+
+| Method | Endpoints |
+| --- | --- |
+| `GET` | `/api/cinema/findAll`, `/api/room/findAll`, `/api/room/findByCinemaId/{id}`, `/api/seat/findAll`, `/api/combo/findAll`, `/api/sub/findAll` |
+| `POST` | `/api/cinema/create`, `/api/room/create`, `/api/seat/create`, `/api/combo/create`, `/api/sub/create` |
+| `PUT` | `/api/cinema/update`, `/api/room/edit`, `/api/seat/edit`, `/api/combo/edit` |
+| `DELETE` | `/api/cinema/delete/{id}`, `/api/room/delete/{id}`, `/api/seat/delete/{id}`, `/api/combo/delete/{id}`, `/api/sub/delete/{id}` |
+
+### Showtimes and Booking
+
+| Method | Endpoints |
+| --- | --- |
+| `GET` | `/api/showTime/findAll`, `/api/showTime/findAllByCinema/{cinemaId}`, `/api/showTime/findById/{id}`, `/api/showTime/findMovie`, `/api/showTime/checkSeat/{bookingId}` |
+| `POST` | `/api/showTime/create`, `/api/booking/create`, `/api/booking/createBookingDetails` |
+| `PUT` | `/api/showTime/edit` |
+| `DELETE` | `/api/showTime/delete/{id}`, `/api/booking/delete/{bookingId}` |
+
+### Realtime Seat Reservation
+
+| Method | Endpoints |
+| --- | --- |
+| `GET` | `/api/SeatReservation/status/{showtimeId}?sessionId=...` |
+| `POST` | `/api/SeatReservation/reserve`, `/api/SeatReservation/release`, `/api/SeatReservation/release-all`, `/api/SeatReservation/confirm/{showtimeId}?sessionId=...` |
+
+### Payments
+
+| Method | Endpoints |
+| --- | --- |
+| `GET` | `/api/payment/findAll`, `/api/payment/history?email=...`, `/api/payment/findById/{id}`, `/api/payment/by-transaction/{transNo}`, `/api/payment/sendSMS?body=...` |
+| `POST` | `/api/payment/create`, `/api/payment/sendMail`, `/api/payment/zalopay/create`, `/api/payment/zalopay/callback` |
+| `DELETE` | `/api/payment/delete/{id}` |
+
+### Social and Community
+
+| Method | Endpoints |
+| --- | --- |
+| `GET` | `/api/chat/findChatByAccountId/{accountId}`, `/api/chat/listUser`, `/api/rating/findAll/{movieId}`, `/api/rating/findAllByMovie/{movieId}`, `/api/rating/average/{movieId}`, `/api/follow/findAll`, `/api/follow/findById/{id}` |
+| `POST` | `/api/chat/newChat`, `/api/rating/create`, `/api/follow/create` |
+
+---
+
+## Database Schema
+
+### Core Tables
+
+| Area | Tables |
+| --- | --- |
+| Identity | `account` |
+| Catalog | `cinema`, `room`, `seat`, `movie`, `language`, `movie_language`, `sub` |
+| Booking | `showtime`, `booking`, `booking_details`, `combo`, `combo_details`, `payment` |
+| Realtime | `seat_reservation` |
+| Community | `rating`, `follow`, `chat` |
+
+### Important Notes
+
+- `seatType`: `0 = Standard`, `1 = VIP`, `2 = Sweetbox`
+- `paymentType`: `0 = Cash`, `1 = ZaloPay`
+- `seat_reservation` keeps seat holds per `showtime_id` and `session_id`
+- Reservations expire after 5 minutes
+
+### Seat Reservation Table
+
+```sql
+CREATE TABLE seat_reservation (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  seat_name VARCHAR(20) NOT NULL,
+  showtime_id INT NOT NULL,
+  session_id VARCHAR(100) NOT NULL,
+  reserved_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  expires_at DATETIME NOT NULL,
+  UNIQUE KEY unique_seat_showtime (seat_name, showtime_id)
+);
 ```
 
 ---
 
-## 🔌 API Endpoints Chính
+## Realtime Seat Reservation
 
-### Authentication
+The seat reservation system is one of the core parts of the project.
 
-| Method | Endpoint                | Mô tả     |
-| ------ | ----------------------- | --------- |
-| POST   | `/api/account/login`    | Đăng nhập |
-| POST   | `/api/account/register` | Đăng ký   |
+- Each browser tab receives a unique `sessionId` in `sessionStorage`
+- The client joins a SignalR group named `showtime_{id}`
+- `SeatHub` broadcasts `SeatReserved` and `SeatReleased` events
+- `GET /api/SeatReservation/status/{showtimeId}` returns booked and reserved seats
+- The same session can renew its own hold
+- Holds expire after 5 minutes
+- `SeatReservationCleanupService` clears expired holds every 30 seconds
+- `POST /api/SeatReservation/confirm/{showtimeId}` releases seats after a successful checkout
 
-### Movies
+Typical flow:
 
-| Method | Endpoint          | Mô tả              |
-| ------ | ----------------- | ------------------ |
-| GET    | `/api/movie`      | Lấy danh sách phim |
-| GET    | `/api/movie/{id}` | Chi tiết phim      |
-
-### Showtimes
-
-| Method | Endpoint             | Mô tả                    |
-| ------ | -------------------- | ------------------------ |
-| GET    | `/api/showtime`      | Lấy danh sách suất chiếu |
-| GET    | `/api/showtime/{id}` | Chi tiết suất chiếu      |
-
-### Booking
-
-| Method | Endpoint            | Mô tả            |
-| ------ | ------------------- | ---------------- |
-| POST   | `/api/booking`      | Tạo booking      |
-| GET    | `/api/booking/{id}` | Chi tiết booking |
-
-### Seat Reservation (Realtime)
-
-| Method | Endpoint                                   | Mô tả                |
-| ------ | ------------------------------------------ | -------------------- |
-| GET    | `/api/SeatReservation/status/{showtimeId}` | Lấy trạng thái ghế   |
-| POST   | `/api/SeatReservation/reserve`             | Giữ chỗ ghế (5 phút) |
-| POST   | `/api/SeatReservation/release`             | Hủy giữ chỗ          |
-
-### SignalR Hub
-
-- **URL:** `ws://localhost:5113/seatHub`
-- **Events:** `SeatReserved`, `SeatReleased`
+1. Open a showtime page.
+2. Connect to `/seatHub` and join the showtime group.
+3. Reserve seats.
+4. Checkout with cash or ZaloPay.
+5. Confirm booking and release the temporary hold.
 
 ---
 
-## ⚠️ Xử Lý Lỗi Thường Gặp
+## Booking and Payment Flow
 
-### 1. Lỗi "Table doesn't exist"
+1. Customer selects a movie, cinema, and showtime.
+2. The app fetches current seat status and joins realtime updates.
+3. Seats are reserved for 5 minutes while the customer finishes checkout.
+4. The user chooses `cash` or `ZaloPay`.
+5. Cash checkout creates the booking and payment record immediately.
+6. ZaloPay checkout calls `/api/payment/zalopay/create`, then finalizes through `/api/payment/zalopay/callback`.
+7. Successful orders generate a ticket number, QR code, ticket details page, and thank-you page.
+8. Email and SMS receipts can be triggered from the payment flow.
+
+---
+
+## Deployment
+
+### Docker Services
+
+| Service | Port(s) | Description |
+| --- | --- | --- |
+| `db` | `3307:3306` | MySQL 8 database |
+| `api` | `5113` | ASP.NET Core 8 backend |
+| `user` | `4200` | Angular customer app |
+| `admin` | `4201` | Angular admin app |
+
+### Environment Variables
+
+| Variable | Purpose |
+| --- | --- |
+| `ConnectionStrings__DefaultConnection` | MySQL connection string |
+| `Jwt__Key` | JWT signing secret |
+| `Jwt__Issuer` | Token issuer |
+| `Jwt__Audience` | Token audience |
+| `Payment:ZaloPay` | ZaloPay sandbox credentials in appsettings |
+
+### Notes
+
+- The database seed comes from `docker/init.sql` on first run.
+- `Dockerfile.api`, `Dockerfile.user`, and `Dockerfile.admin` build the three services.
+- Nginx serves the Angular apps in the frontend containers.
+- Replace placeholder secrets before using the project outside local development.
+
+---
+
+## Security
+
+- JWT authentication for backend access
+- BCrypt password hashing
+- CORS configuration on the API
+- Input validation on create and edit endpoints
+- Route guards for the admin area
+- Seat ownership checks tied to session IDs
+- Automatic cleanup for expired seat reservations
+- Soft delete patterns through status flags
+
+---
+
+## Testing
+
+There is no dedicated backend test project committed in this repository right now, so the fastest verification path is smoke testing.
+
+### Recommended Smoke Tests
+
+1. Open `http://localhost:5113/swagger` and verify the API starts correctly.
+2. Open the user app and admin app in separate browser windows.
+3. Open the same showtime in two tabs and confirm seat state syncs in realtime.
+4. Complete a checkout and confirm the QR ticket appears on the thank-you and ticket detail pages.
+
+### Angular Tests
+
+If you add or extend specs, use the standard Angular test command in each frontend:
 
 ```bash
-# Import lại database
-docker exec -i book-ticket-cinema-main-db-1 mysql -u root -pcinema123 cinema < docker/cinema.sql
-```
-
-### 2. Lỗi "Connection refused" khi gọi API
-
-```bash
-# Kiểm tra API có đang chạy không
-docker-compose ps
-
-# Restart API
-docker-compose restart api
-```
-
-### 3. Lỗi npm ci khi build Docker
-
-```bash
-# Cập nhật package-lock.json
-cd cinema_user/cinema_user
-npm install --package-lock-only
-
-# Build lại
-docker-compose build user --no-cache
-```
-
-### 4. Lỗi port đã được sử dụng
-
-```bash
-# Kiểm tra process đang dùng port
-lsof -i :4200
-lsof -i :5113
-
-# Kill process
-kill -9 <PID>
+npm test
 ```
 
 ---
 
-## 📞 Liên Hệ
+## Project Structure
 
-- **Email:** chautdat1109@gmail.com
-- **GitHub:** [Repository URL]
+```text
+MovieTicketBooking/
+├── cinema/
+│   └── cinema/
+│       └── cinema/
+│           ├── Controllers/
+│           ├── Helpers/
+│           ├── Models/
+│           ├── Services/
+│           └── wwwroot/
+├── cinema_user/
+│   └── cinema_user/
+│       └── src/
+├── cinema_admin/
+│   └── src/
+├── docker/
+│   ├── init.sql
+│   ├── cinema.sql
+│   ├── migrations/
+│   ├── nginx-user.conf
+│   └── nginx-admin.conf
+├── scripts/
+│   └── import-movies.js
+├── docker-compose.yml
+├── Dockerfile.api
+├── Dockerfile.user
+├── Dockerfile.admin
+├── PROJECT_OVERVIEW.md
+├── QUICKSTART.md
+├── QUICKRUN.md
+└── README.md
+```
 
 ---
 
-## 📄 License
+## Contributing
 
-MIT License - Xem file [LICENSE](LICENSE) để biết thêm chi tiết.
+1. Fork the repository.
+2. Create a feature branch.
+3. Commit your changes.
+4. Push the branch to your fork.
+5. Open a pull request.
+
+---
+
+## License
+
+This project is developed for educational purposes as part of a university capstone project.
